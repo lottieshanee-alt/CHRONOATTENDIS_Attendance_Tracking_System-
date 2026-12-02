@@ -34,6 +34,7 @@ interface StoreState {
   settings: Settings;
   profile: UserProfile;
   notices: Notice[];
+  offlineQueue: AttendanceRecord[]; // local offline queue (R4)
   hydrated: boolean;
 }
 
@@ -46,6 +47,7 @@ const INITIAL: StoreState = {
   settings: DEFAULT_SETTINGS,
   profile: DEFAULT_PROFILE,
   notices: [],
+  offlineQueue: [],
   hydrated: false,
 };
 
@@ -61,7 +63,8 @@ type Action =
   | { type: 'SET_AUDIT_ENTRIES'; payload: AuditEntry[] }
   | { type: 'SET_SETTINGS'; payload: Settings }
   | { type: 'SET_PROFILE'; payload: UserProfile }
-  | { type: 'SET_NOTICES'; payload: Notice[] };
+  | { type: 'SET_NOTICES'; payload: Notice[] }
+  | { type: 'SET_OFFLINE_QUEUE'; payload: AttendanceRecord[] };
 
 function reducer(state: StoreState, action: Action): StoreState {
   switch (action.type) {
@@ -85,6 +88,8 @@ function reducer(state: StoreState, action: Action): StoreState {
       return { ...state, profile: action.payload };
     case 'SET_NOTICES':
       return { ...state, notices: action.payload };
+    case 'SET_OFFLINE_QUEUE':
+      return { ...state, offlineQueue: action.payload };
     default:
       return state;
   }
@@ -109,6 +114,7 @@ interface StoreContextValue {
   saveProfile: (profile: UserProfile) => Promise<void>;
   saveStudents: (students: Student[]) => Promise<void>;
   saveNotices: (notices: Notice[]) => Promise<void>;
+  syncOfflineQueue: () => Promise<number>;
   resetDemoData: () => Promise<void>;
 }
 
@@ -150,6 +156,15 @@ export function AttendanceStoreProvider({
       // Active session is the first session without closedAt
       const active = sessions.find((s) => !s.closedAt) || null;
 
+      // Load offline queue from local storage (R4)
+      let offlineQueue: AttendanceRecord[] = [];
+      if (typeof window !== 'undefined') {
+        try {
+          const rawQueue = localStorage.getItem('chrono_offline_queue');
+          if (rawQueue) offlineQueue = JSON.parse(rawQueue);
+        } catch {}
+      }
+
       // Integrate verified server session identity into user profile (N4, R20)
       const profile: UserProfile = {
         ...storedProfile,
@@ -174,6 +189,7 @@ export function AttendanceStoreProvider({
           settings,
           profile,
           notices,
+          offlineQueue,
         },
       });
     }
@@ -181,13 +197,28 @@ export function AttendanceStoreProvider({
   }, [initialSession]);
 
   const addRecord = useCallback((record: AttendanceRecord) => {
-    dispatch({ type: 'ADD_RECORD', payload: record });
+    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
+    const recordToSave: AttendanceRecord = {
+      ...record,
+      syncStatus: isOnline ? 'SYNCED' : 'QUEUED_LOCAL',
+    };
+
+    dispatch({ type: 'ADD_RECORD', payload: recordToSave });
+
+    if (!isOnline && typeof window !== 'undefined') {
+      const updatedQueue = [recordToSave, ...state.offlineQueue];
+      dispatch({ type: 'SET_OFFLINE_QUEUE', payload: updatedQueue });
+      try {
+        localStorage.setItem('chrono_offline_queue', JSON.stringify(updatedQueue));
+      } catch {}
+    }
+
     if (pendingRecordSave.current) clearTimeout(pendingRecordSave.current);
     pendingRecordSave.current = setTimeout(() => {
-      const existing = recordsRef.current.filter((r) => r.id !== record.id);
-      api.saveRecords([record, ...existing]);
+      const existing = recordsRef.current.filter((r) => r.id !== recordToSave.id);
+      api.saveRecords([recordToSave, ...existing]);
     }, 400);
-  }, []);
+  }, [state.offlineQueue]);
 
   const saveRecords = useCallback((records: AttendanceRecord[]) => {
     dispatch({ type: 'SET_RECORDS', payload: records });
@@ -304,6 +335,38 @@ export function AttendanceStoreProvider({
     await api.saveNotices(notices);
   }, []);
 
+  const syncOfflineQueue = useCallback(async (): Promise<number> => {
+    const queued = state.offlineQueue;
+    if (queued.length === 0) return 0;
+
+    const queuedIds = new Set(queued.map((q) => q.id));
+    const updatedRecords = state.records.map((r) =>
+      queuedIds.has(r.id) ? { ...r, syncStatus: 'SYNCED' as const } : r
+    );
+
+    dispatch({ type: 'SET_RECORDS', payload: updatedRecords });
+    dispatch({ type: 'SET_OFFLINE_QUEUE', payload: [] });
+
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem('chrono_offline_queue');
+      } catch {}
+    }
+
+    await api.saveRecords(updatedRecords);
+    return queued.length;
+  }, [state.offlineQueue, state.records]);
+
+  // Synchronize queued scans automatically upon regaining network connection (R4)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleOnline = () => {
+      syncOfflineQueue();
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [syncOfflineQueue]);
+
   const resetDemoData = useCallback(async () => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('chrono_students');
@@ -313,6 +376,7 @@ export function AttendanceStoreProvider({
       localStorage.removeItem('chrono_sessions');
       localStorage.removeItem('chrono_audit');
       localStorage.removeItem('chrono_notices');
+      localStorage.removeItem('chrono_offline_queue');
     }
     const [students, records, sessions, auditEntries, settings, profile, notices] = await Promise.all([
       api.listStudents(),
@@ -334,6 +398,7 @@ export function AttendanceStoreProvider({
         settings,
         profile,
         notices,
+        offlineQueue: [],
       },
     });
   }, []);
@@ -349,6 +414,7 @@ export function AttendanceStoreProvider({
     saveProfile,
     saveStudents,
     saveNotices,
+    syncOfflineQueue,
     resetDemoData,
   };
 

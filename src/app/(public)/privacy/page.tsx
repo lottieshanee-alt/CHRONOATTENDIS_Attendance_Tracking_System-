@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <div className="max-w-3xl mx-auto bg-white border border-slate-200 rounded-[12px] p-6 md:p-10 shadow-sm">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0a1c33] mb-6 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#0a1c33] mb-6 transition-colors"
             >
               <ArrowLeft size={14} />
               <span>Back to home</span>
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
               Data Privacy &amp; Student Record Policy
             </h1>
 
-            <p className="text-xs font-mono text-slate-500 mb-8 pb-4 border-b border-slate-100">
+            <p className="text-xs font-mono text-slate-600 mb-8 pb-4 border-b border-slate-100">
               Effective Date: Academic Year 2026–2027 • Republic Act 10173 (Data Privacy Act of 2012)
             </p>
 

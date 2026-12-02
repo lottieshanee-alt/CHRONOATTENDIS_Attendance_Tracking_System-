@@ -17,6 +17,7 @@ import {
   Ban,
   GraduationCap,
   Filter,
+  Upload,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Student } from '@/types/attendance';
@@ -24,6 +25,7 @@ import { useAttendanceStore } from '@/state/attendance-store';
 import { generateCode128Svg } from '@/lib/barcode';
 import { Modal } from '@/components/ui/modal';
 import { StudentHistoryDrawer } from '@/components/dashboard/student-history-drawer';
+import { ImportStudentsModal } from '@/components/dashboard/import-students-modal';
 
 interface StudentsViewProps {
   onSimulateScan: (barcode: string) => void;
@@ -43,6 +45,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
   const [historyStudent, setHistoryStudent] = useState<Student | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
   // Form states for Add/Edit
   const [formName, setFormName] = useState('');
@@ -319,14 +322,26 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openAddModal}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0 self-start md:self-auto"
-        >
-          <Plus size={15} />
-          <span>Add Student</span>
-        </button>
+        <div className="flex items-center gap-2 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => setIsImportModalOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md shadow-2xs transition-colors shrink-0"
+            title="Import student roster from CSV file"
+          >
+            <Upload size={14} className="text-[#C99313]" />
+            <span>Import CSV</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0"
+          >
+            <Plus size={15} />
+            <span>Add Student</span>
+          </button>
+        </div>
       </div>
 
       {/* Filter and Search Toolbar (R9) */}
@@ -873,6 +888,16 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
           </form>
         </Modal>
       )}
+
+      {/* CSV Batch Import Modal (R19) */}
+      <ImportStudentsModal
+        isOpen={isImportModalOpen}
+        onClose={() => setIsImportModalOpen(false)}
+        existingStudents={students}
+        onCommitImport={async (newStudents) => {
+          await saveStudents([...newStudents, ...students]);
+        }}
+      />
     </div>
   );
 }

@@ -18,7 +18,7 @@ export function Footer() {
             <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug">
               Modern attendance infrastructure for John B. Lacson Colleges Foundation – Bacolod.
             </h2>
-            <p className="mt-3 text-sm md:text-base text-slate-400 max-w-[55ch]">
+            <p className="mt-3 text-sm md:text-base text-slate-300 max-w-[55ch]">
               Eliminate paper rosters, accelerate morning muster, and verify every student check-in with institutional precision.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -49,7 +49,7 @@ export function Footer() {
                   ChronoAttendis
                 </span>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-[42ch]">
+              <p className="text-xs text-slate-300 leading-relaxed max-w-[42ch]">
                 Official barcode attendance tracking and muster monitoring system for John B. Lacson Colleges Foundation – Bacolod. Developed for maritime, business, and senior high school academic units.
               </p>
               <div className="flex items-center gap-4 text-[11px] text-[#c99313] font-mono">
@@ -120,7 +120,7 @@ export function Footer() {
                   </Link>
                 </li>
               </ul>
-              <div className="pt-2 text-[11px] text-slate-400 flex items-center gap-1.5">
+              <div className="pt-2 text-[11px] text-slate-300 flex items-center gap-1.5">
                 <HeartHandshake size={13} className="text-[#c99313]" aria-hidden="true" />
                 <span>Bacolod City, Negros Occidental, Philippines</span>
               </div>
@@ -128,7 +128,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Bar: Copyright (hardcoded year to comply with Cache Components) */}
-          <div className="mt-12 pt-6 border-t border-[#143765] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+          <div className="mt-12 pt-6 border-t border-[#143765] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
             <span>
               © 2026 John B. Lacson Colleges Foundation – Bacolod. All rights reserved.
             </span>

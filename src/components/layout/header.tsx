@@ -8,6 +8,8 @@ import {
   Scan,
   Clock,
   Menu,
+  WifiOff,
+  RefreshCw,
 } from 'lucide-react';
 import { cn, formatTime } from '@/lib/utils';
 import {
@@ -25,6 +27,9 @@ interface HeaderProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   onOpenMobileMenu?: () => void;
+  isOnline?: boolean;
+  queuedCount?: number;
+  onSync?: () => void;
 }
 
 export function Header({
@@ -35,6 +40,9 @@ export function Header({
   searchQuery,
   onSearchChange,
   onOpenMobileMenu,
+  isOnline = true,
+  queuedCount = 0,
+  onSync,
 }: HeaderProps) {
   const [currentDate, setCurrentDate] = useState<Date | null>(null);
 
@@ -80,6 +88,37 @@ export function Header({
 
                 {/* Right Controls: Real-time Clock, Scanner Trigger, Audio Toggle, Search */}
                   <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                    {/* Online / Offline Sync State Indicator (R4) */}
+                    <div className="hidden sm:flex items-center">
+                      {!isOnline ? (
+                        <div
+                          title="Device is currently offline. All turnstile scans are queued locally in browser storage."
+                          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-semibold"
+                        >
+                          <WifiOff size={13} className="text-amber-600" />
+                          <span>Offline ({queuedCount} queued)</span>
+                        </div>
+                      ) : queuedCount > 0 ? (
+                        <button
+                          type="button"
+                          onClick={onSync}
+                          title="Click to flush and synchronize local queued records"
+                          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-blue-50 border border-blue-300 text-blue-800 text-[11px] font-semibold hover:bg-blue-100 transition-colors"
+                        >
+                          <RefreshCw size={12} className="text-blue-600 animate-spin" />
+                          <span>Sync {queuedCount} Queued</span>
+                        </button>
+                      ) : (
+                        <div
+                          title="Connected. Scans recorded to local store."
+                          className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-50/80 border border-emerald-200 text-emerald-800 text-[11px] font-semibold"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span>Online</span>
+                        </div>
+                      )}
+                    </div>
+
                     {/* Real-time Institutional PHT Clock */}
                     <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700">
                       <Clock size={14} className="text-[#0E294B]" />

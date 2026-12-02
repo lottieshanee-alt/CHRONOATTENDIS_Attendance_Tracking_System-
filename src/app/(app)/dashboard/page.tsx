@@ -26,6 +26,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { AttendanceRecord, Student } from '@/types/attendance';
 import { useBarcodeScanner } from '@/hooks/use-barcode-scanner';
 import { useIsMounted } from '@/hooks/use-is-mounted';
+import { useOnlineStatus } from '@/hooks/use-online-status';
 import { resolveScan } from '@/lib/scan';
 import { toManilaISO, getManilaDateKey } from '@/lib/time';
 import { computeMetrics } from '@/lib/metrics';
@@ -41,6 +42,7 @@ export default function DashboardPage() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedPeriod, setSelectedPeriod] = useState<'today' | 'previous'>('today');
   const [searchQuery, setSearchQuery] = useState('');
+  const isOnline = useOnlineStatus();
 
   // Manila "today" dateKey — computed client-side after mount to avoid N8 hydration mismatch
   const isMounted = useIsMounted();
@@ -375,6 +377,18 @@ export default function DashboardPage() {
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onOpenMobileMenu={() => setIsMobileMenuOpen(true)}
+          isOnline={isOnline}
+          queuedCount={state.offlineQueue.length}
+          onSync={async () => {
+            const count = await store.syncOfflineQueue();
+            if (count > 0) {
+              setActiveToast({
+                tone: 'success',
+                title: 'Scans Synchronized',
+                message: `Flushed ${count} locally queued records to active store.`,
+              });
+            }
+          }}
         />
 
         {/* Live Notification Toast Banner */}

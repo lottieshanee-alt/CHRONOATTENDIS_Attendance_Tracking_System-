@@ -47,6 +47,7 @@ export interface AttendanceRecord {
   voidedAt?: string;      // ISO 8601 — set when record is voided
   voidedBy?: string;      // userId of the officer who voided it
   voidReason?: string;
+  syncStatus?: 'SYNCED' | 'QUEUED_LOCAL'; // offline resilience & sync state (R4)
 }
 
 // ─── Session ───────────────────────────────────────────────────────────────────

@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 
 import { resolveScan } from '../src/lib/scan';
 import { isLatePHT, getManilaDateKey } from '../src/lib/time';
-import { toCsv, sanitizeCsvCell, CsvColumn } from '../src/lib/csv';
+import {
+  toCsv,
+  sanitizeCsvCell,
+  CsvColumn,
+  filterRecordsByDateRange,
+  parseCsvToRows,
+  parseStudentCsv,
+} from '../src/lib/csv';
 import { computeMetrics } from '../src/lib/metrics';
 import { createSession, deriveAbsences, voidRecord } from '../src/lib/session';
 import { signSessionPayload, verifySessionToken } from '../src/lib/auth/crypto';
@@ -705,5 +712,102 @@ describe('Notice Board sorting and unread logic (D8, N11, R13, R16)', () => {
     assert.equal(sorted[0].id, 'n-3'); // Pinned first
     assert.equal(sorted[1].id, 'n-2'); // Newer unpinned second
     assert.equal(sorted[2].id, 'n-1'); // Older unpinned last
+  });
+});
+
+describe('Date-range filtering & CSV Student Batch Import (H2, R17, R18, R19)', () => {
+  const records: AttendanceRecord[] = [
+    {
+      id: 'rec-oct-20',
+      studentId: 's-101',
+      studentName: 'Cadet Joshua Dela Cruz',
+      studentNumber: 'JBLCF-2024-0198',
+      yearSection: 'BSMT 2-Alpha',
+      department: 'College of Maritime Education',
+      gender: 'male',
+      scanType: 'time-in',
+      timestamp: '2026-10-20T07:15:00+08:00',
+      scannerLocation: 'Gate 1',
+      status: 'present',
+      verificationMethod: 'BARCODE_HID',
+    },
+    {
+      id: 'rec-oct-22',
+      studentId: 's-101',
+      studentName: 'Cadet Joshua Dela Cruz',
+      studentNumber: 'JBLCF-2024-0198',
+      yearSection: 'BSMT 2-Alpha',
+      department: 'College of Maritime Education',
+      gender: 'male',
+      scanType: 'time-in',
+      timestamp: '2026-10-22T07:18:00+08:00',
+      scannerLocation: 'Gate 1',
+      status: 'present',
+      verificationMethod: 'BARCODE_HID',
+    },
+    {
+      id: 'rec-nov-21',
+      studentId: 's-102',
+      studentName: 'Cadet Maria Teresa Alcantara',
+      studentNumber: 'JBLCF-2024-0412',
+      yearSection: 'BSMT 2-Bravo',
+      department: 'College of Maritime Education',
+      gender: 'female',
+      scanType: 'time-in',
+      timestamp: '2026-11-21T07:46:00+08:00',
+      scannerLocation: 'Gate 1',
+      status: 'late',
+      verificationMethod: 'BARCODE_HID',
+    },
+  ];
+
+  it('filters records inclusive of date range (R17)', () => {
+    const octOnly = filterRecordsByDateRange(records, '2026-10-01', '2026-10-31');
+    assert.equal(octOnly.length, 2);
+    assert.equal(octOnly[0].id, 'rec-oct-20');
+    assert.equal(octOnly[1].id, 'rec-oct-22');
+
+    const novOnly = filterRecordsByDateRange(records, '2026-11-01', '2026-11-30');
+    assert.equal(novOnly.length, 1);
+    assert.equal(novOnly[0].id, 'rec-nov-21');
+  });
+
+  it('parses CSV rows with embedded commas and quotes (R19)', () => {
+    const csv = 'Name,Course\r\n"Dela Cruz, Juan",BSMT\r\n"Santos, Maria ""Mary""",BSCA';
+    const rows = parseCsvToRows(csv);
+    assert.equal(rows.length, 3);
+    assert.equal(rows[1][0], 'Dela Cruz, Juan');
+    assert.equal(rows[2][0], 'Santos, Maria "Mary"');
+  });
+
+  it('parses valid students and detects duplicate IDs and errors (R19)', () => {
+    const csv = [
+      'Student Number,Full Name,Gender,Department,Course,Year & Section,Barcode,Emergency Contact',
+      'JBLCF-2026-501,Cadet Pedro M. Penduko,male,College of Maritime Education,BSMT,BSMT 1-Alpha,20265010001,+63 917 000 1111',
+      'JBLCF-2024-0198,Duplicate ID Student,male,College of Maritime Education,BSMT,BSMT 2-Alpha,,',
+      'JBLCF-2026-502,,female,College of Maritime Education,BSMT,BSMT 1-Bravo,,',
+    ].join('\r\n');
+
+    const existing: Student[] = [
+      {
+        id: 's-existing',
+        studentNumber: 'JBLCF-2024-0198',
+        fullName: 'Existing Cadet',
+        barcode: '20240198001',
+        gender: 'male',
+        department: 'College of Maritime Education',
+        course: 'BSMT',
+        yearSection: 'BSMT 2-Alpha',
+        isActive: true,
+      },
+    ];
+
+    const result = parseStudentCsv(csv, existing);
+    assert.equal(result.valid.length, 1);
+    assert.equal(result.valid[0].studentNumber, 'JBLCF-2026-501');
+    assert.equal(result.duplicates.length, 1);
+    assert.equal(result.duplicates[0].identifier, 'JBLCF-2024-0198');
+    assert.equal(result.errors.length, 1);
+    assert.equal(result.errors[0].rowNumber, 4); // Line 4 has blank name
   });
 });

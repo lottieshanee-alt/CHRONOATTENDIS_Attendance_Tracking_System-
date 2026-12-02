@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   LayoutDashboard,
   GraduationCap,
@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { formatTimePHT } from '@/lib/time';
 import { UserProfile } from '@/lib/api/types';
 
 export type NavTab = 'dashboard' | 'teacher' | 'student' | 'notices' | 'account';
@@ -25,11 +26,13 @@ interface SidebarProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
   scannerConnected?: boolean;
+  lastScanTime?: Date | null;
   onOpenScannerStation: () => void;
   userProfile?: UserProfile;
   onSignOut?: () => void;
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
+  unreadNoticesCount?: number;
 }
 
 export function Sidebar({
@@ -38,11 +41,13 @@ export function Sidebar({
   collapsed,
   onToggleCollapse,
   scannerConnected = true,
+  lastScanTime,
   onOpenScannerStation,
   userProfile,
   onSignOut,
   mobileOpen = false,
   onCloseMobile,
+  unreadNoticesCount,
 }: SidebarProps) {
   const navigationItems = [
     {
@@ -71,7 +76,12 @@ export function Sidebar({
       label: 'Notice Board',
       icon: BellRing,
       description: 'Institutional Circulars',
-      badge: '3 New',
+      badge:
+        unreadNoticesCount !== undefined
+          ? unreadNoticesCount > 0
+            ? `${unreadNoticesCount} New`
+            : null
+          : '3 New',
     },
     {
       id: 'account' as NavTab,
@@ -87,6 +97,23 @@ export function Sidebar({
     onCloseMobile?.();
   };
 
+  // Lock body scroll and handle Escape key when mobile drawer is open (N10, A1, A2)
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCloseMobile?.();
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen, onCloseMobile]);
+
   return (
           <>
       {/* Mobile Backdrop Overlay (A1) */ }
@@ -99,6 +126,8 @@ export function Sidebar({
         )}
 
               <aside
+                role={mobileOpen ? 'dialog' : undefined}
+                aria-modal={mobileOpen ? 'true' : undefined}
                 aria-label="Institutional Navigation Sidebar"
                 className={cn(
                   'flex flex-col bg-[#0A1C33] text-slate-100 transition-all duration-300 ease-in-out border-r border-[#143765] z-50 select-none shrink-0',
@@ -265,14 +294,16 @@ export function Sidebar({
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between">
                               <span className="text-xs font-semibold text-white truncate">
-                                HID Scanner Ready
+                                Scanner Listener
                               </span>
                               <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
-                                LIVE
+                                ACTIVE
                               </span>
                             </div>
                             <p className="text-[11px] text-slate-400 truncate">
-                              USB / Bluetooth Wedge
+                              {lastScanTime
+                                ? `Last scan: ${formatTimePHT(lastScanTime)}`
+                                : 'Listening for input (No scan yet)'}
                             </p>
                           </div>
                         )}
@@ -280,9 +311,9 @@ export function Sidebar({
 
               {(!collapsed || mobileOpen) && (
                       <div className="mt-2 pt-2 border-t border-[#163A63] flex items-center justify-between text-[11px] text-[#DEB033]">
-                        <span>Launch Scanner Tester</span>
+                        <span>Test Scanner (Burst Test)</span>
                         <span className="font-mono text-[10px] bg-[#143765] px-1.5 py-0.5 rounded text-slate-200">
-                          F9 / Auto
+                          F9
                         </span>
                       </div>
                     )}
@@ -305,9 +336,22 @@ export function Sidebar({
                                     </span>
                                     <ShieldCheck size={14} className="text-[#DEB033] shrink-0" />
                                   </div>
-                                  <p className="text-xs text-slate-400 truncate">
-                                    {userProfile?.department ?? 'Dean of Maritime Studies'}
-                                  </p>
+                                  <div className="flex items-center gap-1.5 text-xs text-slate-400 truncate">
+                                    <span className="truncate">
+                                      {userProfile?.department ?? 'Dean of Maritime Studies'}
+                                    </span>
+                                    <span className="text-slate-600">•</span>
+                                    <span
+                                      className={cn(
+                                        'px-1.5 py-0.2 rounded text-[10px] font-mono uppercase tracking-wider border shrink-0',
+                                        userProfile?.role === 'admin'
+                                          ? 'bg-amber-950/70 text-[#DEB033] border-amber-800/80 font-bold'
+                                          : 'bg-sky-950/70 text-sky-300 border-sky-800/80'
+                                      )}
+                                    >
+                                      {userProfile?.role === 'admin' ? 'Admin' : 'Faculty'}
+                                    </span>
+                                  </div>
                                 </div>
                               )}
 

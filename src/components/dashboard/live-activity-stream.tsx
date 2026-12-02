@@ -87,7 +87,12 @@ export function LiveActivityStream({
       </div>
 
       {/* Stream List */}
-      <div className="my-3 space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Recent attendance logs"
+        className="my-3 space-y-2.5 max-h-[380px] overflow-y-auto pr-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#0E294B] rounded"
+      >
         {filteredRecords.length === 0 ? (
           <div className="py-8 text-center text-slate-400 text-xs">
             {q
