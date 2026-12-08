@@ -108,6 +108,8 @@ export async function getSession(): Promise<SessionData | null> {
 
   const verified = verifySessionToken(sessionCookie.value);
   if (!verified) {
+    // Tampered or expired token: clear cookie
+    cookieStore.delete(SESSION_COOKIE_NAME);
     // Tampered or expired token: treat as unauthenticated
     // (cannot mutate cookies inside Server Component render)
     return null;

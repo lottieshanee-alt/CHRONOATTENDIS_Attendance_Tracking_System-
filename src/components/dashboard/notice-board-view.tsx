@@ -244,7 +244,7 @@ export function NoticeBoardView() {
               Institutional Notice Board &amp; Circulars
             </h2>
             {unreadCount > 0 && (
-              <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#0E294B] text-[#DEB033]">
+              <span className="px-2 py-0.5 rounded text-xs font-bold bg-[#0E294B] text-[#DEB033]">
                 {unreadCount} Unread
               </span>
             )}
@@ -265,7 +265,7 @@ export function NoticeBoardView() {
             setFormErrors({});
             setIsPostModalOpen(true);
           }}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0 self-start md:self-auto"
+          className="min-h-[44px] flex items-center gap-1.5 px-4 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0 self-start md:self-auto"
         >
           <Plus size={15} />
           <span>Post Circular</span>
@@ -313,7 +313,7 @@ export function NoticeBoardView() {
 
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
-          <span className="text-[11px] font-semibold text-slate-500 mr-1 shrink-0">
+          <span className="text-xs font-semibold text-slate-500 mr-1 shrink-0">
             Category:
           </span>
           {[
@@ -378,14 +378,14 @@ export function NoticeBoardView() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                   <div className="flex items-center gap-2 flex-wrap">
                     {circular.isPinned && (
-                      <span className="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#0E294B] text-[#DEB033]">
+                      <span className="flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-[#0E294B] text-[#DEB033]">
                         <Pin size={10} /> PINNED
                       </span>
                     )}
 
                     <span
                       className={cn(
-                        'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider',
+                        'px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider',
                         circular.isUrgent
                           ? 'bg-red-100 text-red-900 border border-red-300'
                           : 'bg-[#E3ECF7] text-[#0E294B] border border-[#CBD5E1]'
@@ -398,12 +398,12 @@ export function NoticeBoardView() {
                       {circular.memoNumber}
                     </span>
 
-                    <span className="text-[11px] font-medium text-slate-500">
+                    <span className="text-xs font-medium text-slate-500">
                       Audience: {circular.audience}
                     </span>
 
                     {!isRead && (
-                      <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                      <span className="px-1.5 py-0.2 rounded text-xs font-bold bg-amber-100 text-amber-800">
                         NEW
                       </span>
                     )}
@@ -421,14 +421,14 @@ export function NoticeBoardView() {
                       onClick={(e) => togglePin(circular.id, e)}
                       aria-label={circular.isPinned ? 'Unpin circular' : 'Pin circular'}
                       className={cn(
-                        'p-1 rounded transition-colors',
+                        'min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-md transition-colors',
                         circular.isPinned
                           ? 'text-[#C99313] hover:bg-amber-100'
-                          : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
+                          : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100'
                       )}
                       title={circular.isPinned ? 'Unpin memo' : 'Pin to top'}
                     >
-                      <Pin size={14} />
+                      <Pin size={16} />
                     </button>
 
                     {/* Quick Read/Unread Toggle Button */}
@@ -436,10 +436,10 @@ export function NoticeBoardView() {
                       type="button"
                       onClick={(e) => toggleReadStatus(circular.id, e)}
                       aria-label={isRead ? 'Mark as Unread' : 'Mark as Read'}
-                      className="p-1 text-slate-400 hover:text-slate-800 rounded hover:bg-slate-100 transition-colors"
+                      className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-md hover:bg-slate-100 transition-colors"
                       title={isRead ? 'Mark as Unread' : 'Mark as Read'}
                     >
-                      {isRead ? <EyeOff size={14} /> : <Eye size={14} />}
+                      {isRead ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
                   </div>
                 </div>
@@ -458,11 +458,11 @@ export function NoticeBoardView() {
                 </div>
 
                 {/* Footer Bar */}
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-mono">
                   <span>Signatory: {circular.author}</span>
                   <div className="flex items-center gap-2">
                     {circular.expiresAt && (
-                      <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
+                      <span className="text-xs text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">
                         Expires: {circular.expiresAt.slice(0, 10)}
                       </span>
                     )}
@@ -592,7 +592,7 @@ export function NoticeBoardView() {
 
             {/* Footer */}
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span className="font-mono text-[11px]">
+              <span className="font-mono text-xs">
                 John B. Lacson Colleges Foundation – Bacolod Official Bulletin
               </span>
               <button
@@ -661,7 +661,7 @@ export function NoticeBoardView() {
                 )}
               />
               {formErrors.title && (
-                <p className="text-red-600 text-[11px] mt-1">{formErrors.title}</p>
+                <p className="text-red-600 text-xs mt-1">{formErrors.title}</p>
               )}
             </div>
 
@@ -731,7 +731,7 @@ export function NoticeBoardView() {
                 onChange={(e) => setFormExpiresAt(e.target.value)}
                 className="w-full sm:w-48 px-3 py-2 bg-slate-50 border border-slate-300 rounded-md font-mono text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B]"
               />
-              <span className="text-[11px] text-slate-500 block mt-1">
+              <span className="text-xs text-slate-500 block mt-1">
                 Leave empty for permanent institutional circular.
               </span>
             </div>
@@ -764,7 +764,7 @@ export function NoticeBoardView() {
                 )}
               />
               {formErrors.body && (
-                <p className="text-red-600 text-[11px] mt-1">{formErrors.body}</p>
+                <p className="text-red-600 text-xs mt-1">{formErrors.body}</p>
               )}
             </div>
 

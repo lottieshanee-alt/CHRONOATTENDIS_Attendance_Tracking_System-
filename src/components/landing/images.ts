@@ -1,12 +1,8 @@
 /**
  * Landing Page Image Configuration
  *
- * Slots map to image metadata or null.
- * When src is null, PhotoFrame renders an institutional placeholder block.
- *
- * NOTE: Photos showing students require written consent from John B. Lacson
- * Colleges Foundation - Bacolod (Data Privacy Act of 2012 / school media policy).
- * Never use stock photos or unverified imagery of students.
+ * TODO: Replace _placeholder-*.png assets with approved JBLCF-Bacolod photographs
+ * once cleared by the institutional media office (Data Privacy Act of 2012).
  */
 
 export type ImageSlot =
@@ -14,10 +10,11 @@ export type ImageSlot =
   | 'howitworks-scanner'
   | 'roles-teacher'
   | 'roles-student'
+  | 'feature-roster'
   | 'final-cta-bg';
 
 export interface ImageConfig {
-  src: string | null;
+  src: string;
   alt: string;
   width: number;
   height: number;
@@ -28,44 +25,52 @@ export interface ImageConfig {
 
 export const LANDING_IMAGES: Record<ImageSlot, ImageConfig> = {
   'hero-campus': {
-    src: null,
-    alt: 'John B. Lacson Colleges Foundation – Bacolod campus entrance and grounds',
+    src: '/images/landing/_placeholder-campus.png',
+    alt: 'John B. Lacson Colleges Foundation Bacolod campus grounds placeholder',
     width: 1200,
     height: 960,
-    label: 'JBLCF photo: campus',
+    label: 'JBLCF-Bacolod Campus',
     objectPosition: 'center',
     priority: true,
   },
   'howitworks-scanner': {
-    src: null,
-    alt: 'Classroom barcode scanner reading cadet identification card',
+    src: '/images/landing/_placeholder-scanner.png',
+    alt: 'Classroom desk barcode scanner terminal placeholder',
     width: 800,
     height: 600,
-    label: 'JBLCF photo: scanner station',
+    label: 'USB Barcode Terminal',
     objectPosition: 'center',
   },
   'roles-teacher': {
-    src: null,
-    alt: 'Faculty member reviewing attendance roster on classroom terminal',
+    src: '/images/landing/_placeholder-classroom.png',
+    alt: 'Classroom instructor station placeholder',
     width: 800,
     height: 600,
-    label: 'JBLCF photo: faculty',
+    label: 'Classroom Muster',
     objectPosition: 'center',
   },
   'roles-student': {
-    src: null,
-    alt: 'Cadets scanning ID cards during morning muster',
+    src: '/images/landing/_placeholder-cadets.png',
+    alt: 'Student ID card check-in station placeholder',
     width: 800,
     height: 600,
-    label: 'JBLCF photo: cadets',
+    label: 'ID Check-In',
+    objectPosition: 'center',
+  },
+  'feature-roster': {
+    src: '/images/landing/_placeholder-registrar.png',
+    alt: 'Registrar attendance report desk placeholder',
+    width: 800,
+    height: 600,
+    label: 'Printable Rosters',
     objectPosition: 'center',
   },
   'final-cta-bg': {
-    src: null,
+    src: '/images/landing/_placeholder-cta.png',
     alt: '',
-    width: 1920,
-    height: 600,
-    label: 'JBLCF photo: aerial',
+    width: 1600,
+    height: 500,
+    label: 'JBLCF-Bacolod Grounds',
     objectPosition: 'center',
   },
 };

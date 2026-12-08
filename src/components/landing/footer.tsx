@@ -1,139 +1,96 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Terminal, HeartHandshake } from 'lucide-react';
 import { Container } from '@/components/ui/container';
-import { Button } from '@/components/ui/button';
 import { BrandMark } from '@/components/brand/brand-mark';
 
 export function Footer() {
   return (
     <footer className="bg-[#0a1c33] text-slate-300 border-t border-[#143765]">
-      {/* Pre-footer Call to Action */}
-      <div className="border-b border-[#143765] py-16 md:py-20">
+      <div className="py-10 md:py-16">
         <Container>
-          <div className="max-w-3xl flex flex-col items-start">
-            <span className="font-mono text-xs font-semibold text-[#c99313] uppercase tracking-wider mb-3">
-              Deployment Ready • AY 2026–2027
-            </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight leading-snug">
-              Modern attendance infrastructure for John B. Lacson Colleges Foundation – Bacolod.
-            </h2>
-            <p className="mt-3 text-sm md:text-base text-slate-300 max-w-[55ch]">
-              Eliminate paper rosters, accelerate morning muster, and verify every student check-in with institutional precision.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Button href="/login" variant="primary" size="md">
-                <span>Access Terminal Login</span>
-                <ArrowRight className="w-4 h-4 text-[#c99313]" aria-hidden="true" />
-              </Button>
-              <a
-                href="#what-it-does"
-                className="text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c99313]"
-              >
-                Review System Specifications
-              </a>
-            </div>
-          </div>
-        </Container>
-      </div>
-
-      {/* Main Footer Directory */}
-      <div className="py-12 md:py-16">
-        <Container>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-            {/* Column 1: Brand & Institutional Scope */}
-            <div className="md:col-span-5 space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <div className="md:col-span-4 space-y-3">
               <div className="flex items-center gap-3">
                 <BrandMark size="sm" />
                 <span className="font-bold text-white text-base tracking-wide">
                   ChronoAttendis
                 </span>
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed max-w-[42ch]">
-                Official barcode attendance tracking and muster monitoring system for John B. Lacson Colleges Foundation – Bacolod. Developed for maritime, business, and senior high school academic units.
+              <p className="text-sm text-slate-300 max-w-[36ch]">
+                Barcode attendance tracking for John B. Lacson Colleges Foundation, Bacolod.
               </p>
-              <div className="flex items-center gap-4 text-[11px] text-[#c99313] font-mono">
-                <span className="flex items-center gap-1.5">
-                  <ShieldCheck size={13} aria-hidden="true" />
-                  Philippine Standard Time (PHT)
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Terminal size={13} aria-hidden="true" />
-                  HID Wedge Ready
-                </span>
-              </div>
+              <p className="text-xs text-slate-300">
+                Alijis Road, Bacolod City, Negros Occidental
+              </p>
             </div>
 
-            {/* Column 2: System Navigation */}
-            <div className="md:col-span-3 space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-                Platform
+            <div className="md:col-span-3 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+                Product
               </h3>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-1 text-sm">
                 <li>
-                  <a href="#what-it-does" className="hover:text-white transition-colors">
-                    What it does
+                  <a href="#staff" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    Staff workflow
                   </a>
                 </li>
                 <li>
-                  <a href="#how-it-works" className="hover:text-white transition-colors">
+                  <a href="#features" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    Campus features
+                  </a>
+                </li>
+                <li>
+                  <a href="#how-it-works" className="min-h-[44px] inline-flex items-center hover:text-white">
                     How it works
                   </a>
                 </li>
                 <li>
-                  <a href="#who-it-is-for" className="hover:text-white transition-colors">
-                    Who it is for
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="hover:text-white transition-colors">
-                    Frequently Asked Questions
-                  </a>
-                </li>
-                <li>
-                  <Link href="/login" className="hover:text-white transition-colors">
-                    Station Sign In
+                  <Link href="/login" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    Station sign in
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Institutional & Legal Links */}
-            <div className="md:col-span-4 space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
-                Institutional Information
+            <div className="md:col-span-3 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+                Legal
               </h3>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-1 text-sm">
                 <li>
-                  <Link href="/about" className="hover:text-white transition-colors">
-                    About JBLCF-Bacolod &amp; ChronoAttendis
+                  <Link href="/about" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    About ChronoAttendis
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="hover:text-white transition-colors">
-                    Data Privacy &amp; Student Record Policy
+                  <Link href="/privacy" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    Data privacy policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/terms" className="hover:text-white transition-colors">
-                    Terms of Institutional Service
+                  <Link href="/terms" className="min-h-[44px] inline-flex items-center hover:text-white">
+                    Terms of service
                   </Link>
                 </li>
               </ul>
-              <div className="pt-2 text-[11px] text-slate-300 flex items-center gap-1.5">
-                <HeartHandshake size={13} className="text-[#c99313]" aria-hidden="true" />
-                <span>Bacolod City, Negros Occidental, Philippines</span>
-              </div>
+            </div>
+
+            <div className="md:col-span-2 space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-2">
+                Contact
+              </h3>
+              <p className="text-sm text-slate-300">
+                Contact your campus registrar or MIS office for account access.
+              </p>
             </div>
           </div>
 
-          {/* Bottom Bar: Copyright (hardcoded year to comply with Cache Components) */}
-          <div className="mt-12 pt-6 border-t border-[#143765] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
+          <div className="mt-10 pt-6 border-t border-[#143765] flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-3">
             <span>
-              © 2026 John B. Lacson Colleges Foundation – Bacolod. All rights reserved.
+              © 2026 John B. Lacson Colleges Foundation, Bacolod.
             </span>
-            <span className="font-mono text-[11px]">
-              ChronoAttendis v0.1.0 • PHT UTC+8
+            <span className="font-mono">
+              ChronoAttendis • PHT UTC+8
             </span>
           </div>
         </Container>
@@ -141,4 +98,3 @@ export function Footer() {
     </footer>
   );
 }
-

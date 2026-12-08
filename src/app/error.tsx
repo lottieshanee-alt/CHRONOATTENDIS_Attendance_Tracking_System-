@@ -34,7 +34,7 @@ export default function ErrorPage({
             The application encountered a render or state disruption. You may attempt to recover the active session or return to the landing overview.
           </p>
           {error.digest && (
-            <p className="font-mono text-[11px] text-slate-400">
+            <p className="font-mono text-xs text-slate-400">
               Digest: {error.digest}
             </p>
           )}

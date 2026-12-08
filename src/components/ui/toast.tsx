@@ -92,7 +92,7 @@ export function Toast({
           <button
             type="button"
             onClick={action.onClick}
-            className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#DEB033] text-[#0A1C33] hover:bg-yellow-400 transition-colors"
+            className="px-2 py-0.5 rounded text-xs font-bold bg-[#DEB033] text-[#0A1C33] hover:bg-yellow-400 transition-colors"
           >
             {action.label}
           </button>

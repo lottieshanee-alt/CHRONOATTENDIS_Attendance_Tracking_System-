@@ -141,7 +141,7 @@ export function CalendarWidget() {
       </div>
 
       {/* Weekday Names */}
-      <div className="grid grid-cols-7 gap-1 text-center my-2 text-[11px] font-semibold text-slate-400 uppercase">
+      <div className="grid grid-cols-7 gap-1 text-center my-2 text-xs font-semibold text-slate-400 uppercase">
         <span>Su</span>
         <span>Mo</span>
         <span>Tu</span>
@@ -202,7 +202,7 @@ export function CalendarWidget() {
       <div className="mt-4 pt-3 border-t border-slate-100 space-y-2">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
           <span>Scheduled Events — {selectedDayLabel}:</span>
-          <span className="text-[11px] text-[#0E294B] font-mono">
+          <span className="text-xs text-[#0E294B] font-mono">
             {ACADEMIC_EVENTS.length} Scheduled
           </span>
         </div>
@@ -219,7 +219,7 @@ export function CalendarWidget() {
                 </span>
                 <span
                   className={cn(
-                    'px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase',
+                    'px-1.5 py-0.5 rounded text-xs font-semibold uppercase',
                     event.category === 'Ceremony'
                       ? 'bg-[#E3ECF7] text-[#0E294B]'
                       : event.category === 'Drill'
@@ -231,7 +231,7 @@ export function CalendarWidget() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-3 text-slate-500 text-[11px]">
+              <div className="flex items-center gap-3 text-slate-500 text-xs">
                 <span className="flex items-center gap-1 font-mono">
                   <Clock size={11} className="text-slate-400" />
                   {event.time}
@@ -242,7 +242,7 @@ export function CalendarWidget() {
                 </span>
               </div>
 
-              <div className="text-[11px] text-slate-600 flex justify-between pt-1 border-t border-slate-200/60">
+              <div className="text-xs text-slate-600 flex justify-between pt-1 border-t border-slate-200/60">
                 <span className="text-slate-500">
                   OIC: {event.officerInCharge}
                 </span>

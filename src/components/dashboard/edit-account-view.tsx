@@ -196,7 +196,7 @@ export function EditAccountView({
               Institutional Account &amp; Hardware Configuration
             </h2>
             <span
-              className={`px-2 py-0.5 rounded text-[11px] font-mono uppercase font-bold border ${
+              className={`px-2 py-0.5 rounded text-xs font-mono uppercase font-bold border ${
                 isAdmin
                   ? 'bg-amber-50 text-amber-800 border-amber-300'
                   : 'bg-blue-50 text-blue-800 border-blue-300'
@@ -304,7 +304,7 @@ export function EditAccountView({
               </h3>
             </div>
             {!isAdmin && (
-              <span className="flex items-center gap-1 text-[11px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-semibold">
+              <span className="flex items-center gap-1 text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-semibold">
                 <Lock size={12} />
                 Admin Locked
               </span>
@@ -318,7 +318,7 @@ export function EditAccountView({
                 <span className="font-bold text-slate-900 block">
                   Acoustic Audio Confirmation
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-xs text-slate-500">
                   Emit synchronized high-frequency chime (880Hz/1320Hz) upon verified barcode scan
                 </span>
               </div>
@@ -351,7 +351,7 @@ export function EditAccountView({
                 onChange={(e) => setLateCutoff(e.target.value)}
                 className="w-32 px-3 py-2 bg-slate-50 border border-slate-300 rounded-md font-mono text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B] disabled:opacity-60 disabled:bg-slate-100 disabled:cursor-not-allowed"
               />
-              <p className="text-[11px] text-slate-500 mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 Scans after this time are flagged as LATE. Default: 07:45 Asia/Manila.
               </p>
             </div>
@@ -375,7 +375,7 @@ export function EditAccountView({
                   onChange={(e) => setBufferThreshold(e.target.value)}
                   className="w-32 px-3 py-2 bg-slate-50 border border-slate-300 rounded-md font-mono text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B] disabled:opacity-60 disabled:bg-slate-100 disabled:cursor-not-allowed"
                 />
-                <span className="text-slate-500 text-[11px]">
+                <span className="text-slate-500 text-xs">
                   Standard HID scanners burst within 15–50 ms. Keys spaced beyond this are treated as manual typing.
                 </span>
               </div>
@@ -400,7 +400,7 @@ export function EditAccountView({
                   onChange={(e) => setCooldownMs(e.target.value)}
                   className="w-32 px-3 py-2 bg-slate-50 border border-slate-300 rounded-md font-mono text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B] disabled:opacity-60 disabled:bg-slate-100 disabled:cursor-not-allowed"
                 />
-                <span className="text-slate-500 text-[11px]">
+                <span className="text-slate-500 text-xs">
                   Same barcode scanned within this window is rejected as a duplicate. Default: 3000.
                 </span>
               </div>
@@ -442,7 +442,7 @@ export function EditAccountView({
               <span className="font-bold text-slate-900 block">
                 Gender Demographics Breakdown
               </span>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-xs text-slate-500">
                 Display male / female headcount splits across attendance summary metric tiles (Default: Off)
               </span>
             </div>
@@ -481,7 +481,7 @@ export function EditAccountView({
             <p>
               In compliance with the <strong>Philippine Data Privacy Act of 2012 (RA 10173)</strong>, all biometric and student attendance records are securely processed solely for verified institutional presence monitoring at John B. Lacson Colleges Foundation - Bacolod.
             </p>
-            <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-md text-[11px] text-blue-900">
+            <div className="p-3 bg-blue-50/60 border border-blue-100 rounded-md text-xs text-blue-900">
               <strong className="block text-blue-950 mb-0.5">Retention Schedule Notice:</strong>
               Data retention policies are subject to institutional approval by the JBLCF-Bacolod Data Protection Officer (DPO). [CONFIRM: 30-day retention to be confirmed by the school].
             </div>
@@ -491,7 +491,7 @@ export function EditAccountView({
                 <span className="font-semibold text-slate-800 block text-xs">
                   Account Data Archive
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-xs text-slate-500">
                   Export your verified profile metadata and active session logs as JSON
                 </span>
               </div>

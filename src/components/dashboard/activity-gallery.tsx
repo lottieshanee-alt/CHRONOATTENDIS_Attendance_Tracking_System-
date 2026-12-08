@@ -38,7 +38,7 @@ export function ActivityGallery() {
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <span
                     className={cn(
-                      'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider',
+                      'px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider',
                       isCompleted
                         ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                         : isInProgress
@@ -48,7 +48,7 @@ export function ActivityGallery() {
                   >
                     {act.badge}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500">
+                  <span className="text-xs font-mono text-slate-500">
                     {act.timestamp}
                   </span>
                 </div>
@@ -57,7 +57,7 @@ export function ActivityGallery() {
                   {act.title}
                 </h3>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 mt-1">
+                <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-1">
                   <MapPin size={12} className="text-slate-400 shrink-0" />
                   <span className="truncate">{act.location}</span>
                 </div>

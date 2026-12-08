@@ -35,7 +35,7 @@ export function SessionBanner({
               <h2 className="text-sm font-bold text-[#0A1C33]">
                 No Attendance Session Active
               </h2>
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
                 Ready
               </span>
             </div>
@@ -83,7 +83,7 @@ export function SessionBanner({
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               Active Session
             </span>
             <span className="text-xs font-bold text-slate-300">
@@ -100,7 +100,7 @@ export function SessionBanner({
             {activeSession.subject}
           </h2>
 
-          <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-1 flex-wrap">
+          <div className="flex items-center gap-3 text-xs text-slate-400 mt-1 flex-wrap">
             <span>Opened at {formatTimePHT(activeSession.openedAt)}</span>
             <span>•</span>
             <span className="flex items-center gap-1 text-emerald-400 font-medium">

@@ -45,7 +45,7 @@ export function MetricsBar({
             {metrics.displayDate}
           </span>
           {isToday && (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
               Live
             </span>
@@ -53,12 +53,12 @@ export function MetricsBar({
         </div>
 
         {/* Institutional Tabs */}
-        <div className="inline-flex rounded-md p-1 bg-slate-100 border border-slate-200">
+        <div className="inline-flex rounded-md p-1 bg-slate-100 border border-slate-200 gap-1">
           <button
             type="button"
             onClick={() => onSelectPeriod('today')}
             className={cn(
-              'px-4 py-1.5 text-xs font-semibold rounded transition-all',
+              'min-h-[44px] sm:min-h-[36px] px-4 py-1.5 text-xs font-semibold rounded transition-all',
               isToday
                 ? 'bg-[#0E294B] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -70,7 +70,7 @@ export function MetricsBar({
             type="button"
             onClick={() => onSelectPeriod('previous')}
             className={cn(
-              'px-4 py-1.5 text-xs font-semibold rounded transition-all',
+              'min-h-[44px] sm:min-h-[36px] px-4 py-1.5 text-xs font-semibold rounded transition-all',
               !isToday
                 ? 'bg-[#0E294B] text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -106,7 +106,7 @@ export function MetricsBar({
                 Active Cadets &amp; Students
               </p>
             </div>
-            <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
               <span>Enrolled Strength</span>
               <span className="font-semibold text-slate-700 font-mono">100.0%</span>
             </div>
@@ -135,7 +135,7 @@ export function MetricsBar({
                   Confirmed Station Check-ins
                 </p>
               </div>
-              <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+              <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
                 <span>Turnout Rate</span>
                 {isToday ? (
                   <span className="font-semibold text-emerald-700 font-mono flex items-center gap-0.5">
@@ -174,7 +174,7 @@ export function MetricsBar({
                 Out of {metrics.boysTotal.toLocaleString()} Male Cadets
               </p>
             </div>
-            <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
               <span>Maritime Regt. Turnout</span>
               <span className="font-semibold text-[#0E294B] font-mono">
                 {metrics.boysPercentage}%
@@ -207,7 +207,7 @@ export function MetricsBar({
                 Out of {metrics.girlsTotal.toLocaleString()} Female Students
               </p>
             </div>
-            <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+            <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
               <span>Academic Division Turnout</span>
               <span className="font-semibold text-amber-800 font-mono">
                 {metrics.girlsPercentage}%
@@ -239,7 +239,7 @@ export function MetricsBar({
                               {metrics.absentUnexcused} Unexcused • {metrics.absentExcused} Excused
                             </p>
                           </div>
-                          <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+                          <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center justify-between">
                             <span className="flex items-center gap-1 text-amber-700 font-medium">
                               <Clock3 size={12} />
                               {metrics.lateArrivals} Late Arrivals

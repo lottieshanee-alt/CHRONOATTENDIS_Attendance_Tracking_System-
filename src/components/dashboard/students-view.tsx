@@ -313,7 +313,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
             <h2 className="text-base font-bold text-[#0A1C33]">
               Student &amp; Cadet Enrollment Directory
             </h2>
-            <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+            <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
               {filteredStudents.length} of {students.length}
             </span>
           </div>
@@ -326,7 +326,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
           <button
             type="button"
             onClick={() => setIsImportModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md shadow-2xs transition-colors shrink-0"
+            className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-md shadow-2xs transition-colors shrink-0"
             title="Import student roster from CSV file"
           >
             <Upload size={14} className="text-[#C99313]" />
@@ -336,7 +336,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
           <button
             type="button"
             onClick={openAddModal}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0"
+            className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold rounded-md shadow-sm transition-colors shrink-0"
           >
             <Plus size={15} />
             <span>Add Student</span>
@@ -363,13 +363,13 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
           </div>
 
           {/* Section Filter Dropdown */}
-          <div className="flex items-center gap-2">
-            <Filter size={14} className="text-slate-400 shrink-0" />
+          <div className="flex flex-wrap items-center gap-2">
+            <Filter size={14} className="text-slate-400 shrink-0 hidden sm:block" />
             <select
               value={selectedSection}
               onChange={(e) => setSelectedSection(e.target.value)}
               aria-label="Filter by Year & Section"
-              className="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B]"
+              className="flex-1 sm:flex-none min-w-0 min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 text-base sm:text-xs bg-slate-50 border border-slate-300 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B]"
             >
               <option value="all">All Sections</option>
               {availableSections.map((sec) => (
@@ -386,7 +386,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                 setSelectedStatus(e.target.value as 'all' | 'active' | 'inactive')
               }
               aria-label="Filter by Enrollment Status"
-              className="px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B]"
+              className="flex-1 sm:flex-none min-w-0 min-h-[44px] sm:min-h-[38px] px-2.5 py-1.5 text-base sm:text-xs bg-slate-50 border border-slate-300 rounded-md focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0E294B]"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Only</option>
@@ -396,8 +396,8 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
         </div>
 
         {/* Department Quick Buttons */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
-          <span className="text-[11px] font-semibold text-slate-500 mr-1 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs font-semibold text-slate-500 mr-1 shrink-0">
             Unit:
           </span>
           {['all', 'Maritime', 'Business', 'Senior High'].map((dept) => (
@@ -406,7 +406,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
               type="button"
               onClick={() => setSelectedDept(dept)}
               className={cn(
-                'px-3 py-1 rounded text-xs font-semibold capitalize transition-colors shrink-0',
+                'min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded text-xs font-semibold capitalize transition-colors shrink-0',
                 selectedDept === dept
                   ? 'bg-[#0E294B] text-white shadow-xs'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -447,7 +447,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0 flex-1">
                       <div
                         className={cn(
                           'w-10 h-10 rounded-md flex items-center justify-center font-bold text-xs shrink-0 border',
@@ -482,7 +482,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                             </span>
                           )}
                         </div>
-                        <span className="font-mono text-xs text-slate-400 block">
+                        <span className="font-mono text-xs text-slate-600 block">
                           {student.studentNumber}
                         </span>
                       </div>
@@ -493,10 +493,10 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                         type="button"
                         onClick={() => openEditModal(student)}
                         aria-label={`Edit ${student.fullName}`}
-                        className="p-1.5 text-slate-400 hover:text-slate-800 rounded hover:bg-slate-100 transition-colors"
+                        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-md hover:bg-slate-100 transition-colors"
                         title="Edit Student Info"
                       >
-                        <Edit2 size={13} />
+                        <Edit2 size={15} />
                       </button>
                       <button
                         type="button"
@@ -506,15 +506,15 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                             ? `Activate ${student.fullName}`
                             : `Deactivate ${student.fullName}`
                         }
-                        className="p-1.5 text-slate-400 hover:text-slate-800 rounded hover:bg-slate-100 transition-colors"
+                        className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-800 rounded-md hover:bg-slate-100 transition-colors"
                         title={
                           isDeactivated ? 'Activate Student' : 'Deactivate Student'
                         }
                       >
                         {isDeactivated ? (
-                          <UserCheck size={14} className="text-emerald-600" />
+                          <UserCheck size={16} className="text-emerald-600" />
                         ) : (
-                          <UserX size={14} className="text-amber-600" />
+                          <UserX size={16} className="text-amber-600" />
                         )}
                       </button>
                     </div>
@@ -539,7 +539,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                           <Phone size={11} className="text-slate-400" />
                           Emergency
                         </span>
-                        <span className="font-mono text-slate-600 text-[11px]">
+                        <span className="font-mono text-slate-600 text-xs">
                           {student.emergencyContact}
                         </span>
                       </div>
@@ -548,25 +548,25 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                 </div>
 
                 {/* Actions & History Toolbar (R10) */}
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-1.5">
-                  <div className="flex items-center gap-1.5">
+                <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setBarcodeModalStudent(student)}
-                      className="flex items-center gap-1 font-mono text-[11px] text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2 py-1 rounded transition-colors"
+                      className="min-h-[44px] flex items-center gap-1.5 font-mono text-xs text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 px-3 py-2 rounded-md transition-colors"
                       title="View barcode badge & print"
                     >
-                      <QrCode size={12} className="text-[#0E294B]" />
+                      <QrCode size={14} className="text-[#0E294B]" />
                       <span>{student.barcode.slice(-6)}</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setHistoryStudent(student)}
-                      className="flex items-center gap-1 px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-[11px] font-semibold text-slate-700 transition-colors"
+                      className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
                       title="View complete attendance history"
                     >
-                      <History size={12} className="text-[#0E294B]" />
+                      <History size={14} className="text-[#0E294B]" />
                       <span>History</span>
                     </button>
                   </div>
@@ -582,9 +582,9 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                         ? 'Deactivated Student'
                         : 'Simulate Turnstile Barcode Scan'
                     }
-                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-[#0E294B] hover:bg-[#143765] text-white text-[11px] font-bold shadow-xs transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="min-h-[44px] flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0E294B] hover:bg-[#143765] text-white text-xs font-bold shadow-xs transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
-                    <Zap size={11} className="text-[#DEB033]" />
+                    <Zap size={13} className="text-[#DEB033]" />
                     <span>Scan</span>
                   </button>
                 </div>
@@ -740,7 +740,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                 )}
               />
               {formErrors.name && (
-                <p className="text-red-600 text-[11px] mt-1">{formErrors.name}</p>
+                <p className="text-red-600 text-xs mt-1">{formErrors.name}</p>
               )}
             </div>
 
@@ -773,7 +773,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                   )}
                 />
                 {formErrors.number && (
-                  <p className="text-red-600 text-[11px] mt-1">{formErrors.number}</p>
+                  <p className="text-red-600 text-xs mt-1">{formErrors.number}</p>
                 )}
               </div>
 
@@ -844,7 +844,7 @@ export function StudentsView({ onSimulateScan }: StudentsViewProps) {
                   )}
                 />
                 {formErrors.section && (
-                  <p className="text-red-600 text-[11px] mt-1">{formErrors.section}</p>
+                  <p className="text-red-600 text-xs mt-1">{formErrors.section}</p>
                 )}
               </div>
             </div>

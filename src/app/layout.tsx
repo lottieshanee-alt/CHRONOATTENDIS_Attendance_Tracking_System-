@@ -1,7 +1,13 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Source_Serif_4, Inter } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 const sourceSerif4 = Source_Serif_4({
   subsets: ['latin'],
@@ -32,7 +38,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={cn('h-full', sourceSerif4.variable, inter.variable)}>
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#0e294b] selection:text-white">
+      <body className="min-h-dvh flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-[#0e294b] selection:text-white">
         {children}
       </body>
     </html>

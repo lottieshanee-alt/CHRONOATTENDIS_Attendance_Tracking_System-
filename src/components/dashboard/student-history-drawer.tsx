@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import {
-  X,
   Calendar,
   MapPin,
   CheckCircle2,
@@ -10,11 +9,11 @@ import {
   XCircle,
   HelpCircle,
   QrCode,
-  GraduationCap,
 } from 'lucide-react';
 import { Student, AttendanceRecord } from '@/types/attendance';
 import { formatTimePHT, formatDatePHT } from '@/lib/time';
 import { cn } from '@/lib/utils';
+import { Modal } from '@/components/ui/modal';
 
 interface StudentHistoryDrawerProps {
   student: Student;
@@ -56,15 +55,6 @@ export function StudentHistoryDrawer({
     return { total, present, late, absent, excused, rate };
   }, [studentRecords]);
 
-  // Close on Escape key (A2, A3)
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
   const initials = student.fullName
     .split(' ')
     .filter((n) => !n.startsWith('Cadet'))
@@ -73,41 +63,29 @@ export function StudentHistoryDrawer({
     .join('');
 
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/50 z-40 transition-opacity"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Drawer */}
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label={`Attendance History for ${student.fullName}`}
-        className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col focus:outline-none"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 bg-[#0A1C33] text-white">
-          <div className="flex items-center gap-2">
-            <GraduationCap className="text-[#DEB033]" size={18} />
-            <h2 className="text-sm font-bold tracking-wide uppercase">
-              Student Attendance Record
-            </h2>
+    <Modal
+      isOpen={true}
+      onClose={onClose}
+      variant="drawer"
+      title="Student Attendance Record"
+      description={`${student.fullName} • ${student.studentNumber}`}
+      footer={
+        <div className="w-full flex items-center justify-between gap-3">
+          <div className="flex items-center gap-1.5 text-xs font-mono text-slate-600">
+            <QrCode size={14} className="text-slate-500" aria-hidden="true" />
+            <span>{student.barcode}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close drawer"
-            className="p-1.5 text-slate-300 hover:text-white hover:bg-[#143765] rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99313]"
+            className="min-h-[44px] px-4 py-2 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E294B]"
           >
-            <X size={18} />
+            Close
           </button>
         </div>
-
-        {/* Content Container */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+      }
+    >
+      <div className="space-y-5 text-xs">
           {/* Cadet Profile Banner */}
           <div className="flex items-start gap-3 bg-slate-50 border border-slate-200 p-4 rounded-lg">
             <div
@@ -129,7 +107,7 @@ export function StudentHistoryDrawer({
                   {student.fullName}
                 </h3>
                 {!student.isActive && (
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-600">
+                  <span className="px-1.5 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-600">
                     INACTIVE
                   </span>
                 )}
@@ -141,7 +119,7 @@ export function StudentHistoryDrawer({
                 {student.yearSection} • {student.department}
               </p>
               {student.barcodeRevokedAt && (
-                <div className="mt-2 text-[11px] text-red-700 bg-red-50 border border-red-200 px-2 py-1 rounded font-semibold">
+                <div className="mt-2 text-xs text-red-700 bg-red-50 border border-red-200 px-2 py-1 rounded font-semibold">
                   Barcode revoked on {student.barcodeRevokedAt.slice(0, 10)}
                 </div>
               )}
@@ -154,7 +132,7 @@ export function StudentHistoryDrawer({
               <span className="block text-lg font-bold text-[#0E294B]">
                 {stats.rate}%
               </span>
-              <span className="text-[10px] uppercase font-semibold text-blue-900">
+              <span className="text-xs uppercase font-semibold text-blue-900">
                 Rate
               </span>
             </div>
@@ -162,7 +140,7 @@ export function StudentHistoryDrawer({
               <span className="block text-lg font-bold text-emerald-800">
                 {stats.present}
               </span>
-              <span className="text-[10px] uppercase font-semibold text-emerald-800">
+              <span className="text-xs uppercase font-semibold text-emerald-800">
                 Present
               </span>
             </div>
@@ -170,7 +148,7 @@ export function StudentHistoryDrawer({
               <span className="block text-lg font-bold text-amber-800">
                 {stats.late}
               </span>
-              <span className="text-[10px] uppercase font-semibold text-amber-800">
+              <span className="text-xs uppercase font-semibold text-amber-800">
                 Late
               </span>
             </div>
@@ -178,7 +156,7 @@ export function StudentHistoryDrawer({
               <span className="block text-lg font-bold text-red-800">
                 {stats.absent}
               </span>
-              <span className="text-[10px] uppercase font-semibold text-red-800">
+              <span className="text-xs uppercase font-semibold text-red-800">
                 Absent
               </span>
             </div>
@@ -187,14 +165,14 @@ export function StudentHistoryDrawer({
           {/* Attendance Log History */}
           <div>
             <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-200">
-              <span className="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
+              <span className="font-bold text-slate-800 uppercase tracking-wider text-xs">
                 Session Attendance History ({studentRecords.length})
               </span>
               {onSimulateScan && student.isActive && !student.barcodeRevokedAt && (
                 <button
                   type="button"
                   onClick={() => onSimulateScan(student.barcode)}
-                  className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0E294B] hover:text-[#C99313] transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0E294B] hover:text-[#C99313] transition-colors"
                 >
                   <QrCode size={12} />
                   <span>Test Scan</span>
@@ -206,7 +184,7 @@ export function StudentHistoryDrawer({
               <div className="text-center py-8 px-4 bg-slate-50 border border-dashed border-slate-200 rounded-lg text-slate-500">
                 <Calendar className="mx-auto mb-2 text-slate-300" size={24} />
                 <p className="font-semibold text-xs">No attendance entries recorded</p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-xs text-slate-400 mt-1">
                   Scan this cadet&apos;s barcode at the turnstile station or open a class session to begin tracking.
                 </p>
               </div>
@@ -240,26 +218,26 @@ export function StudentHistoryDrawer({
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           {isVoided ? (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-600">
+                            <span className="px-2 py-0.5 rounded text-xs font-bold bg-slate-200 text-slate-600">
                               VOIDED
                             </span>
                           ) : isPresent ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-800">
                               <CheckCircle2 size={11} />
                               PRESENT
                             </span>
                           ) : isLate ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">
                               <AlertTriangle size={11} />
                               LATE
                             </span>
                           ) : isAbsent ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-800">
                               <XCircle size={11} />
                               ABSENT
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-blue-100 text-blue-800">
                               <HelpCircle size={11} />
                               EXCUSED
                             </span>
@@ -269,12 +247,12 @@ export function StudentHistoryDrawer({
                           </span>
                         </div>
 
-                        <span className="font-mono text-slate-500 text-[11px]">
+                        <span className="font-mono text-slate-500 text-xs">
                           {formatTimePHT(rec.timestamp)}
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-500 pt-1 border-t border-slate-100">
                         <div className="flex items-center gap-1 truncate">
                           <MapPin size={11} className="text-slate-400 shrink-0" />
                           <span className="truncate">{rec.scannerLocation || 'Gate 1 Turnstile'}</span>
@@ -285,12 +263,12 @@ export function StudentHistoryDrawer({
                       </div>
 
                       {rec.voidedAt && (
-                        <div className="text-[10px] text-slate-500 italic bg-slate-100 p-1.5 rounded">
+                        <div className="text-xs text-slate-500 italic bg-slate-100 p-1.5 rounded">
                           Voided: &ldquo;{rec.voidReason}&rdquo; by {rec.voidedBy}
                         </div>
                       )}
                       {rec.manualReason && (
-                        <div className="text-[10px] text-slate-600 bg-amber-50 p-1.5 rounded border border-amber-100">
+                        <div className="text-xs text-slate-600 bg-amber-50 p-1.5 rounded border border-amber-100">
                           Note: {rec.manualReason}
                         </div>
                       )}
@@ -300,24 +278,7 @@ export function StudentHistoryDrawer({
               </div>
             )}
           </div>
-        </div>
-
-        {/* Footer */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
-          <div className="flex items-center gap-1 text-[11px] font-mono text-slate-500">
-            <QrCode size={13} className="text-slate-400" />
-            <span>{student.barcode}</span>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-1.5 rounded-md border border-slate-300 text-slate-700 hover:bg-slate-200 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E294B]"
-          >
-            Close
-          </button>
-        </div>
-      </aside>
-    </>
+      </div>
+    </Modal>
   );
 }

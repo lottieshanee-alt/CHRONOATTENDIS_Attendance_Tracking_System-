@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import {
-  X,
   QrCode,
   User,
   Clock,
@@ -17,6 +16,7 @@ import {
 import { AttendanceRecord } from '@/types/attendance';
 import { formatTimePHT, formatDatePHT } from '@/lib/time';
 import { cn } from '@/lib/utils';
+import { Modal } from '@/components/ui/modal';
 
 interface RecordDetailDrawerProps {
   record: AttendanceRecord;
@@ -49,48 +49,15 @@ export function RecordDetailDrawer({
     onClose();
   };
 
-  // Close on Escape key
-  React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
-
   return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/40 z-40"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-
-      {/* Drawer panel */}
-      <aside
-        role="dialog"
-        aria-modal="true"
-        aria-label="Attendance Record Detail"
-        className="fixed right-0 top-0 h-full w-full max-w-sm bg-white z-50 shadow-2xl flex flex-col"
-      >
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-200 bg-[#0A1C33]">
-          <h2 className="text-sm font-bold uppercase tracking-wider text-white">
-            Record Detail
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close drawer"
-            className="p-1.5 text-slate-300 hover:text-white hover:bg-[#143765] rounded transition-colors"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+    <Modal
+      isOpen={true}
+      onClose={onClose}
+      variant="drawer"
+      title="Record Detail"
+      description={record.studentName}
+    >
+      <div className="space-y-4 text-xs">
           {/* Status badge row */}
           <div className="flex items-center gap-2 flex-wrap">
             {isVoided ? (
@@ -114,7 +81,7 @@ export function RecordDetailDrawer({
               </span>
             )}
             {isManual && (
-              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
+              <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 border border-purple-200">
                 <ShieldCheck size={10} />
                 MANUAL OVERRIDE
               </span>
@@ -125,7 +92,7 @@ export function RecordDetailDrawer({
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-1.5">
             <div className="flex items-center gap-2 text-slate-500 font-semibold mb-2">
               <User size={13} className="text-[#0E294B]" />
-              <span className="uppercase tracking-wider text-[11px]">
+              <span className="uppercase tracking-wider text-xs">
                 Student
               </span>
             </div>
@@ -139,7 +106,7 @@ export function RecordDetailDrawer({
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-2">
             <div className="flex items-center gap-2 text-slate-500 font-semibold mb-2">
               <Clock size={13} className="text-[#0E294B]" />
-              <span className="uppercase tracking-wider text-[11px]">
+              <span className="uppercase tracking-wider text-xs">
                 Scan Info
               </span>
             </div>
@@ -176,7 +143,7 @@ export function RecordDetailDrawer({
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-1.5">
             <div className="flex items-center gap-2 text-slate-500 font-semibold mb-2">
               <MapPin size={13} className="text-[#0E294B]" />
-              <span className="uppercase tracking-wider text-[11px]">
+              <span className="uppercase tracking-wider text-xs">
                 Gate / Station
               </span>
             </div>
@@ -189,7 +156,7 @@ export function RecordDetailDrawer({
           <div className="bg-slate-50 rounded-lg border border-slate-200 p-4 space-y-1.5">
             <div className="flex items-center gap-2 text-slate-500 font-semibold mb-2">
               <QrCode size={13} className="text-[#0E294B]" />
-              <span className="uppercase tracking-wider text-[11px]">
+              <span className="uppercase tracking-wider text-xs">
                 Verification
               </span>
             </div>
@@ -216,7 +183,7 @@ export function RecordDetailDrawer({
                 <p className="text-red-700">{record.voidReason}</p>
               )}
               {record.voidedBy && (
-                <p className="text-[11px] text-red-500">Officer: {record.voidedBy}</p>
+                <p className="text-xs text-red-500">Officer: {record.voidedBy}</p>
               )}
             </div>
           ) : (
@@ -247,7 +214,7 @@ export function RecordDetailDrawer({
                     </div>
 
                     {voidError && (
-                      <p className="text-[11px] text-rose-600 font-medium">{voidError}</p>
+                      <p className="text-xs text-rose-600 font-medium">{voidError}</p>
                     )}
 
                     <select
@@ -283,12 +250,11 @@ export function RecordDetailDrawer({
           )}
 
           {/* Record ID */}
-          <p className="text-[11px] text-slate-400 font-mono pt-2 border-t border-slate-100">
+          <p className="text-xs text-slate-500 font-mono pt-2 border-t border-slate-100">
             ID: {record.id}
           </p>
-        </div>
-      </aside>
-    </>
+      </div>
+    </Modal>
   );
 }
 

@@ -137,9 +137,9 @@ export function ManualAttendanceModal({
                     <span className="text-slate-400 ml-2 font-mono">
                       ({s.studentNumber})
                     </span>
-                    <p className="text-[11px] text-slate-500">{s.yearSection}</p>
+                    <p className="text-xs text-slate-500">{s.yearSection}</p>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#0E294B] px-2 py-0.5 rounded bg-[#E3ECF7]">
+                  <span className="text-xs font-semibold text-[#0E294B] px-2 py-0.5 rounded bg-[#E3ECF7]">
                     Select
                   </span>
                 </button>
@@ -164,10 +164,10 @@ export function ManualAttendanceModal({
                 <h4 className="text-xs font-bold text-[#0A1C33]">
                   {selectedStudent.fullName}
                 </h4>
-                <div className="text-[11px] text-slate-500 font-mono">
+                <div className="text-xs text-slate-500 font-mono">
                   {selectedStudent.studentNumber} • {selectedStudent.yearSection}
                 </div>
-                <div className="text-[10px] text-slate-400">
+                <div className="text-xs text-slate-400">
                   {selectedStudent.department}
                 </div>
               </div>
@@ -207,7 +207,7 @@ export function ManualAttendanceModal({
                 <div className="text-xs font-bold text-[#0A1C33]">
                   Present (On Time)
                 </div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   Muster standard satisfied
                 </div>
               </div>
@@ -229,7 +229,7 @@ export function ManualAttendanceModal({
               />
               <div>
                 <div className="text-xs font-bold text-[#0A1C33]">Late Arrival</div>
-                <div className="text-[10px] text-slate-500">
+                <div className="text-xs text-slate-500">
                   Arrived past muster cutoff
                 </div>
               </div>

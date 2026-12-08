@@ -12,6 +12,7 @@ export interface ModalProps {
   description?: string;
   children: React.ReactNode;
   maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl' | '4xl';
+  variant?: 'dialog' | 'drawer';
   showCloseButton?: boolean;
   closeOnBackdropClick?: boolean;
   className?: string;
@@ -25,6 +26,7 @@ export function Modal({
   description,
   children,
   maxWidth = '2xl',
+  variant = 'dialog',
   showCloseButton = true,
   closeOnBackdropClick = true,
   className,
@@ -117,9 +119,16 @@ export function Modal({
 
   if (!isOpen) return null;
 
+  const isDrawer = variant === 'drawer';
+
   const content = (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-150"
+      className={cn(
+        'fixed inset-0 z-50 flex bg-slate-900/60',
+        isDrawer
+          ? 'justify-end items-stretch p-0'
+          : 'items-end sm:items-center justify-center p-0 sm:p-4'
+      )}
       onClick={(e) => {
         if (closeOnBackdropClick && e.target === e.currentTarget) {
           onClose();
@@ -134,20 +143,33 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
+        onFocus={(e) => {
+          const target = e.target as HTMLElement;
+          if (
+            typeof window !== 'undefined' &&
+            window.innerWidth < 640 &&
+            (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA')
+          ) {
+            target.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          }
+        }}
         className={cn(
-          'bg-white rounded-lg border border-slate-300 shadow-2xl w-full overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150 focus:outline-none',
-          maxWidthClasses,
+          'bg-white border border-slate-300 shadow-2xl w-full overflow-hidden flex flex-col focus:outline-none overscroll-contain',
+          isDrawer
+            ? 'h-dvh max-w-md rounded-none sm:rounded-l-[12px] border-l'
+            : 'rounded-t-[20px] sm:rounded-[12px] max-h-[calc(100dvh-16px)] sm:max-h-[90dvh] max-lg:landscape:h-dvh max-lg:landscape:max-h-dvh max-lg:landscape:rounded-none',
+          !isDrawer && maxWidthClasses,
           className
         )}
       >
-        {/* Modal Header */}
-        <div className="bg-[#0A1C33] text-white p-4 flex items-center justify-between border-b border-[#143765] shrink-0">
-          <div>
-            <h2 id={titleId} className="text-base font-bold tracking-tight text-white">
+        {/* Sticky Modal Header */}
+        <div className="bg-[#0A1C33] text-white px-4 py-3 sm:p-4 flex items-center justify-between gap-3 border-b border-[#143765] shrink-0">
+          <div className="min-w-0">
+            <h2 id={titleId} className="text-base font-bold tracking-tight text-white truncate">
               {title}
             </h2>
             {description && (
-              <p id={descriptionId} className="text-xs text-slate-300 mt-0.5">
+              <p id={descriptionId} className="text-xs text-slate-300 mt-0.5 line-clamp-2">
                 {description}
               </p>
             )}
@@ -158,19 +180,19 @@ export function Modal({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#143765] transition-colors focus:outline-none focus:ring-2 focus:ring-[#DEB033]"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[8px] text-slate-300 hover:text-white hover:bg-[#143765] transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DEB033]"
             >
-              <X size={18} />
+              <X size={20} aria-hidden="true" />
             </button>
           )}
         </div>
 
-        {/* Modal Body */}
-        <div className="p-5 overflow-y-auto flex-1">{children}</div>
+        {/* Scrollable Modal Body */}
+        <div className="p-4 sm:p-5 overflow-y-auto flex-1 overscroll-contain">{children}</div>
 
-        {/* Optional Footer */}
+        {/* Sticky Footer with Safe-Area Padding */}
         {footer && (
-          <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+          <div className="px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] sm:p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2 shrink-0">
             {footer}
           </div>
         )}

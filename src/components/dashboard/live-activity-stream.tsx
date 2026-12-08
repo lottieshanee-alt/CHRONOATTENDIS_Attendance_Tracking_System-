@@ -67,17 +67,17 @@ export function LiveActivityStream({
         </div>
 
         {/* Filters */}
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-2">
           {(['all', 'present', 'late', 'time-out'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setFilter(mode)}
               className={cn(
-                'px-2 py-0.5 text-xs rounded font-medium transition-colors capitalize',
+                'min-h-[44px] sm:min-h-[34px] px-3 py-1.5 text-xs rounded-md font-medium transition-colors capitalize',
                 filter === mode
                   ? 'bg-[#0E294B] text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               )}
             >
               {mode === 'all' ? 'All Logs' : mode.replace('-', ' ')}
@@ -139,12 +139,12 @@ export function LiveActivityStream({
                       <span className="font-bold text-[#0A1C33] truncate">
                         {rec.studentName}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400 shrink-0">
+                      <span className="font-mono text-xs text-slate-600 shrink-0">
                         {rec.studentNumber}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-3 text-slate-500 text-[11px] mt-0.5">
+                    <div className="flex items-center gap-3 text-slate-500 text-xs mt-0.5">
                       <span className="font-medium text-[#0E294B]">
                         {rec.yearSection}
                       </span>
@@ -160,24 +160,24 @@ export function LiveActivityStream({
                 <div className="flex flex-col items-end gap-1 shrink-0 font-mono">
                   <div className="flex items-center gap-1.5">
                     {isTimeOut ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-[#E3ECF7] text-[#0E294B] border border-[#CBD5E1]">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-[#E3ECF7] text-[#0E294B] border border-[#CBD5E1]">
                         <LogOut size={10} />
                         TIME OUT
                       </span>
                     ) : isLate ? (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                         <AlertTriangle size={10} />
                         LATE
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
                         <CheckCircle2 size={10} />
                         ON TIME
                       </span>
                     )}
                   </div>
 
-                  <span className="text-[11px] text-slate-600 font-semibold">
+                  <span className="text-xs text-slate-600 font-semibold">
                     {formatTime(rec.timestamp)}
                   </span>
                 </div>
@@ -188,7 +188,7 @@ export function LiveActivityStream({
       </div>
 
       {/* Footer */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <span className="flex items-center gap-1.5">
           <QrCode size={13} className="text-[#0E294B]" />
           Listening to HID Barcode Scanners on Gates 1, 2, and 3

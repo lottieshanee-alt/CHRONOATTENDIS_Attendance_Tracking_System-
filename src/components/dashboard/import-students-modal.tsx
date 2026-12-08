@@ -88,7 +88,7 @@ export function ImportStudentsModal({
             <h3 className="font-bold text-slate-900 text-xs">
               Upload Standard CSV Spreadsheet
             </h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-xs text-slate-500 mt-0.5">
               Ensure column headers match required student enrollment attributes.
             </p>
           </div>
@@ -120,7 +120,7 @@ export function ImportStudentsModal({
               <span className="font-bold text-slate-900 text-sm block">
                 {fileName}
               </span>
-              <span className="text-[11px] text-blue-700 font-medium">
+              <span className="text-xs text-blue-700 font-medium">
                 Click to choose another CSV file
               </span>
             </div>
@@ -129,7 +129,7 @@ export function ImportStudentsModal({
               <span className="font-bold text-slate-800 text-xs block">
                 Click to browse or drop student roster CSV here
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-xs text-slate-400">
                 Supports UTF-8 encoded .csv files up to 10 MB
               </span>
             </div>
@@ -145,7 +145,7 @@ export function ImportStudentsModal({
                 <span className="block text-xl font-bold text-emerald-800">
                   {importResult.valid.length}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-emerald-900">
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-900">
                   Valid for Import
                 </span>
               </div>
@@ -153,7 +153,7 @@ export function ImportStudentsModal({
                 <span className="block text-xl font-bold text-amber-800">
                   {importResult.duplicates.length}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-900">
+                <span className="text-xs font-semibold uppercase tracking-wider text-amber-900">
                   Duplicates (Skipped)
                 </span>
               </div>
@@ -161,7 +161,7 @@ export function ImportStudentsModal({
                 <span className="block text-xl font-bold text-red-800">
                   {importResult.errors.length}
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-red-900">
+                <span className="text-xs font-semibold uppercase tracking-wider text-red-900">
                   Invalid / Errors
                 </span>
               </div>
@@ -169,7 +169,7 @@ export function ImportStudentsModal({
 
             {/* Error or Duplicate List Details */}
             {(importResult.duplicates.length > 0 || importResult.errors.length > 0) && (
-              <div className="max-h-36 overflow-y-auto p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1 font-mono text-[11px]">
+              <div className="max-h-36 overflow-y-auto p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-1 font-mono text-xs">
                 {importResult.duplicates.map((dup, idx) => (
                   <div key={`dup-${idx}`} className="flex items-center gap-2 text-amber-800">
                     <AlertTriangle size={12} className="shrink-0 text-amber-600" />
@@ -188,12 +188,12 @@ export function ImportStudentsModal({
             {/* Preview of First 5 Valid Rows */}
             {importResult.valid.length > 0 && (
               <div className="space-y-1.5">
-                <span className="font-bold text-slate-800 text-[11px] uppercase tracking-wider block">
+                <span className="font-bold text-slate-800 text-xs uppercase tracking-wider block">
                   Preview ({Math.min(5, importResult.valid.length)} of {importResult.valid.length} students):
                 </span>
                 <div className="border border-slate-200 rounded-md overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#0A1C33] text-white text-[10px] uppercase">
+                    <thead className="bg-[#0A1C33] text-white text-xs uppercase">
                       <tr>
                         <th className="p-2">ID</th>
                         <th className="p-2">Full Name</th>
@@ -222,7 +222,7 @@ export function ImportStudentsModal({
 
         {/* Modal Action Buttons */}
         <div className="pt-3 border-t border-slate-200 flex items-center justify-between">
-          <span className="text-[11px] text-slate-500 font-mono">
+          <span className="text-xs text-slate-500 font-mono">
             Existing enrolled: {existingStudents.length} students
           </span>
           <div className="flex items-center gap-2">

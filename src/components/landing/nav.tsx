@@ -14,17 +14,13 @@ export function Nav() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Border, shadow and height compression after 8px scroll
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 8);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 8);
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Trap/restore focus and close on Escape (A3 fix)
   useEffect(() => {
     if (!isOpen) {
       document.body.style.overflow = '';
@@ -33,8 +29,8 @@ export function Nav() {
 
     document.body.style.overflow = 'hidden';
 
-    // Focus the first link or button inside the dialog
-    const focusableSelectors = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusableSelectors =
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
     const menuEl = menuRef.current;
     if (menuEl) {
       const firstFocusable = menuEl.querySelector<HTMLElement>(focusableSelectors);
@@ -48,32 +44,25 @@ export function Nav() {
         return;
       }
 
-      if (e.key === 'Tab') {
-        if (!menuEl) return;
+      if (e.key === 'Tab' && menuEl) {
         const focusables = Array.from(
           menuEl.querySelectorAll<HTMLElement>(focusableSelectors)
         );
         if (focusables.length === 0) return;
-
         const firstElement = focusables[0];
         const lastElement = focusables[focusables.length - 1];
 
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
         }
       }
     };
 
     document.addEventListener('keydown', handleKeyDown);
-
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
@@ -81,10 +70,9 @@ export function Nav() {
   }, [isOpen]);
 
   const navLinks = [
-    { href: '#what-it-does', label: 'What it does' },
+    { href: '#staff', label: 'Workflow' },
+    { href: '#features', label: 'Features' },
     { href: '#how-it-works', label: 'How it works' },
-    { href: '#who-it-is-for', label: 'Who it is for' },
-    { href: '#faq', label: 'FAQ' },
   ];
 
   return (
@@ -92,99 +80,103 @@ export function Nav() {
       className={cn(
         'sticky top-0 z-40 w-full transition-all duration-240 ease-institutional',
         scrolled
-          ? 'h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-floating'
-          : 'h-[72px] bg-white/80 backdrop-blur-sm border-b border-transparent'
+          ? 'h-16 bg-white border-b border-slate-200 shadow-raised'
+          : 'h-[72px] bg-white border-b border-slate-100'
       )}
     >
-      <Container className="h-full flex items-center justify-between">
-        {/* Brand Crest & Title */}
+      <Container className="h-full flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4780] rounded-[8px] p-1 -m-1 select-none"
+          className="min-h-[44px] flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5820a] rounded-[8px] px-1"
         >
-          <BrandMark size="md" />
-          <div className="flex flex-col min-w-0">
-            <span className="font-semibold text-lg tracking-tight text-[#0a1c33] group-hover:text-[#1b4780] transition-colors duration-120">
-              ChronoAttendis
-            </span>
-            <span className="text-[11px] font-semibold text-[#976b08] uppercase tracking-[0.06em]">
-              JBLCF-Bacolod
-            </span>
-          </div>
+          <BrandMark size="sm" />
+          <span className="font-bold text-base tracking-tight text-[#0a1c33]">
+            ChronoAttendis
+          </span>
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav
-          aria-label="Main Navigation"
-          className="hidden md:flex items-center gap-8"
-        >
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-2">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-slate-700 hover:text-[#0a1c33] link-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4780] rounded-[8px] py-1"
+              className="min-h-[44px] px-3 inline-flex items-center text-sm font-medium text-slate-700 hover:text-[#0a1c33] link-underline rounded-[8px]"
             >
               {link.label}
             </a>
           ))}
-
-          <Button href="/login" variant="primary" size="sm">
-            Sign in
-          </Button>
         </nav>
 
-        {/* Mobile Controls */}
-        <div className="flex md:hidden items-center gap-2.5">
-          <Button href="/login" variant="primary" size="sm">
+        <div className="hidden md:flex items-center">
+          <Button href="/login" variant="primary" size="md">
             Sign in
           </Button>
-          <button
-            ref={toggleBtnRef}
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav-menu"
-            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="w-11 h-11 flex items-center justify-center rounded-[8px] border border-slate-200 text-slate-700 hover:text-[#0a1c33] hover:bg-slate-50 transition-colors duration-120 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4780]"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
+
+        <button
+          ref={toggleBtnRef}
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label="Open navigation menu"
+          aria-expanded={isOpen}
+          className="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[8px] text-[#0a1c33] hover:bg-slate-100"
+        >
+          <Menu size={22} aria-hidden="true" />
+        </button>
       </Container>
 
-      {/* Accessible Mobile Menu */}
       {isOpen && (
         <div
-          id="mobile-nav-menu"
           ref={menuRef}
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile Navigation"
-          className="md:hidden fixed inset-x-0 top-16 bg-white border-b border-slate-200 shadow-floating px-6 py-6 transition-all duration-240 ease-institutional"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-50 bg-white flex flex-col p-6 md:hidden"
         >
-          <nav className="flex flex-col space-y-3">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+            <div className="flex items-center gap-2.5">
+              <BrandMark size="sm" />
+              <span className="font-bold text-base text-[#0a1c33]">
+                ChronoAttendis
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                toggleBtnRef.current?.focus();
+              }}
+              aria-label="Close navigation menu"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[8px] text-[#0a1c33] hover:bg-slate-100"
+            >
+              <X size={22} aria-hidden="true" />
+            </button>
+          </div>
+
+          <nav className="flex flex-col gap-2 py-6 flex-1" aria-label="Mobile">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-base font-medium text-slate-800 hover:text-[#0a1c33] py-2 border-b border-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1b4780] rounded-[8px]"
+                className="min-h-[48px] px-3 flex items-center text-lg font-medium text-[#0a1c33] hover:bg-slate-50 rounded-[8px]"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-2">
-              <Button
-                href="/login"
-                variant="primary"
-                size="md"
-                className="w-full"
-                onClick={() => setIsOpen(false)}
-              >
-                Sign in to ChronoAttendis
-              </Button>
-            </div>
           </nav>
+
+          <div className="pt-4 border-t border-slate-200 pb-[max(16px,env(safe-area-inset-bottom))]">
+            <Button
+              href="/login"
+              variant="primary"
+              size="lg"
+              className="w-full justify-center"
+              onClick={() => setIsOpen(false)}
+            >
+              Sign in
+            </Button>
+          </div>
         </div>
       )}
     </header>

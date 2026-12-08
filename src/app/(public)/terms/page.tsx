@@ -22,7 +22,7 @@ export default function TermsPage() {
           <div className="max-w-3xl mx-auto bg-white border border-slate-200 rounded-[12px] p-6 md:p-10 shadow-sm">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#0a1c33] mb-6 transition-colors"
+              className="min-h-[44px] px-2 -ml-2 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#0a1c33] mb-4 transition-colors rounded-[8px]"
             >
               <ArrowLeft size={14} />
               <span>Back to home</span>

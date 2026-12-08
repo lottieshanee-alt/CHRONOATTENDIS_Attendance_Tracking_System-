@@ -85,7 +85,7 @@ export function CloseSessionModal({
             <p className="text-xl font-bold font-mono text-rose-900">
               {previewAbsences.length}
             </p>
-            <p className="text-[11px] text-rose-700 mt-0.5">
+            <p className="text-xs text-rose-700 mt-0.5">
               Will be recorded as absent
             </p>
           </div>

@@ -158,7 +158,7 @@ export function AttendanceRosterModal({
               <span className="font-semibold text-slate-800 block">
                 {formatDatePHT(val)}
               </span>
-              <span className="text-[11px] text-slate-500">{formatTimePHT(val)}</span>
+              <span className="text-xs text-slate-500">{formatTimePHT(val)}</span>
             </div>
           );
         },
@@ -181,7 +181,7 @@ export function AttendanceRosterModal({
 
           if (isVoided) {
             return (
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-300">
+              <span className="px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-500 border border-slate-300">
                 VOIDED
               </span>
             );
@@ -190,7 +190,7 @@ export function AttendanceRosterModal({
           return (
             <span
               className={cn(
-                'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border',
+                'px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider border',
                 status === 'present'
                   ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
                   : status === 'late'
@@ -392,34 +392,34 @@ export function AttendanceRosterModal({
 
             {/* Quick Presets */}
             <div className="flex items-center gap-1">
-              <span className="text-[11px] font-semibold text-slate-400 mr-1">
+              <span className="text-xs font-semibold text-slate-400 mr-1">
                 Presets:
               </span>
               <button
                 type="button"
                 onClick={() => applyPreset('today')}
-                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-slate-700 font-medium"
+                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 font-medium"
               >
                 Today
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('7days')}
-                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-slate-700 font-medium"
+                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 font-medium"
               >
                 7 Days
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('30days')}
-                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-slate-700 font-medium"
+                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 font-medium"
               >
                 30 Days
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('all')}
-                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-slate-700 font-medium"
+                className="px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 font-medium"
               >
                 All Time
               </button>
@@ -488,7 +488,7 @@ export function AttendanceRosterModal({
             <span className="block text-base font-bold text-[#0E294B]">
               {stats.rate}%
             </span>
-            <span className="text-[10px] font-semibold uppercase text-blue-900">
+            <span className="text-xs font-semibold uppercase text-blue-900">
               Attendance Rate
             </span>
           </div>
@@ -496,7 +496,7 @@ export function AttendanceRosterModal({
             <span className="block text-base font-bold text-emerald-800">
               {stats.present}
             </span>
-            <span className="text-[10px] font-semibold uppercase text-emerald-800">
+            <span className="text-xs font-semibold uppercase text-emerald-800">
               Present
             </span>
           </div>
@@ -504,7 +504,7 @@ export function AttendanceRosterModal({
             <span className="block text-base font-bold text-amber-800">
               {stats.late}
             </span>
-            <span className="text-[10px] font-semibold uppercase text-amber-800">
+            <span className="text-xs font-semibold uppercase text-amber-800">
               Late
             </span>
           </div>
@@ -512,7 +512,7 @@ export function AttendanceRosterModal({
             <span className="block text-base font-bold text-red-800">
               {stats.absent}
             </span>
-            <span className="text-[10px] font-semibold uppercase text-red-800">
+            <span className="text-xs font-semibold uppercase text-red-800">
               Absent
             </span>
           </div>
@@ -520,7 +520,7 @@ export function AttendanceRosterModal({
             <span className="block text-base font-bold text-slate-800">
               {stats.total}
             </span>
-            <span className="text-[10px] font-semibold uppercase text-slate-600">
+            <span className="text-xs font-semibold uppercase text-slate-600">
               Total Scans
             </span>
           </div>
@@ -545,7 +545,7 @@ export function AttendanceRosterModal({
         {/* Responsive Table Container */}
         <div className="border border-slate-200 rounded-md overflow-x-auto max-h-[380px]">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-[#0A1C33] text-white font-semibold uppercase tracking-wider text-[11px] sticky top-0 z-10">
+            <thead className="bg-[#0A1C33] text-white font-semibold uppercase tracking-wider text-xs sticky top-0 z-10">
               {table.getHeaderGroups().map((headerGroup) => (
                 <tr key={headerGroup.id}>
                   {headerGroup.headers.map((header) => (

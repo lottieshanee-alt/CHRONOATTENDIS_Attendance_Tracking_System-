@@ -111,7 +111,7 @@ export function OpenSessionModal({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-[11px] text-slate-500">
+          <p className="mt-1 text-xs text-slate-500">
             Cadets from other sections will trigger a notification if scanned.
           </p>
         </div>
@@ -129,7 +129,7 @@ export function OpenSessionModal({
             required
             className="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-[#0E294B] text-slate-900 font-mono"
           />
-          <p className="mt-1 text-[11px] text-slate-500">
+          <p className="mt-1 text-xs text-slate-500">
             Scans logged after {lateCutoffTime} will be marked Late automatically.
           </p>
         </div>

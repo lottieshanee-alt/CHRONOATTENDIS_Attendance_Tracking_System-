@@ -67,15 +67,15 @@ export function ScannerStationModal({
       description="Hardware listener active for USB/Bluetooth HID wedges & manual simulation. Press F9 anywhere to toggle."
       maxWidth="2xl"
       footer={
-        <div className="flex items-center justify-between w-full">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
-            <Info size={14} className="text-slate-400" />
-            <span>Shortcut: <kbd className="font-mono bg-slate-200 px-1 py-0.5 rounded text-[11px] text-slate-700">F9</kbd> toggles this station</span>
+        <div className="flex items-center justify-between gap-3 w-full">
+          <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-600">
+            <Info size={14} className="text-slate-500" />
+            <span>Shortcut: <kbd className="font-mono bg-slate-200 px-1.5 py-0.5 rounded text-xs text-slate-700">F9</kbd> toggles this station</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-md text-xs font-semibold transition-colors"
+            className="ml-auto min-h-[44px] px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 rounded-md text-xs font-semibold transition-colors"
           >
             Close Station
           </button>
@@ -91,7 +91,7 @@ export function ScannerStationModal({
               <span className="font-bold text-[#0A1C33]">
                 Listening for Barcode Scanner Input
               </span>
-              <span className="font-mono text-[10px] bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">
+              <span className="font-mono text-xs bg-white px-2 py-0.5 rounded border border-slate-200 text-slate-600">
                 Max Interval &lt; 50ms / Enter Terminator
               </span>
             </div>
@@ -100,7 +100,7 @@ export function ScannerStationModal({
             </p>
 
             {diagnostics && diagnostics.lastBurstIntervalAvgMs !== null && (
-              <div className="mt-2 pt-2 border-t border-slate-200 flex items-center gap-4 text-[11px] text-slate-700">
+              <div className="mt-2 pt-2 border-t border-slate-200 flex items-center gap-4 text-xs text-slate-700">
                 <span className="flex items-center gap-1">
                   <Activity size={13} className="text-[#0E294B]" />
                   Keystroke Burst Speed:{' '}
@@ -108,7 +108,7 @@ export function ScannerStationModal({
                     {diagnostics.lastBurstIntervalAvgMs} ms/char
                   </strong>
                 </span>
-                <span className="font-semibold px-2 py-0.5 rounded text-[10px] bg-white border border-slate-300">
+                <span className="font-semibold px-2 py-0.5 rounded text-xs bg-white border border-slate-300">
                   {diagnostics.detectedAsHardware
                     ? '✓ Hardware Scanner Burst Verified'
                     : 'Manual / Simulated Typing'}
@@ -152,7 +152,7 @@ export function ScannerStationModal({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
               Simulate ID Badge Swipes (Sample Cadets)
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="text-xs text-slate-500">
               Click to trigger instant scan
             </span>
           </div>
@@ -169,7 +169,7 @@ export function ScannerStationModal({
                   <span className="font-bold text-slate-900 group-hover:text-[#0E294B] block truncate">
                     {student.fullName}
                   </span>
-                  <span className="text-[11px] text-slate-500 font-mono">
+                  <span className="text-xs text-slate-500 font-mono">
                     {student.studentNumber} • {student.yearSection}
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function ScannerStationModal({
                   <div className="text-slate-600 mt-0.5">
                     {matchedStudent.course} • <strong>{matchedStudent.yearSection}</strong>
                   </div>
-                  <div className="font-mono text-[11px] text-slate-500 mt-1">
+                  <div className="font-mono text-xs text-slate-500 mt-1">
                     Barcode: {matchedStudent.barcode} | ID: {matchedStudent.studentNumber}
                   </div>
                 </div>

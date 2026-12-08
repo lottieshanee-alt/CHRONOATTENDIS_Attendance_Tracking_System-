@@ -224,7 +224,7 @@ export function TeacherFacultyView() {
 
                 <span
                   className={cn(
-                    'px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shrink-0',
+                    'px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider shrink-0',
                     member.status === 'On Duty'
                       ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                       : member.status === 'In Class'
@@ -249,12 +249,12 @@ export function TeacherFacultyView() {
 
                 <div className="flex items-center gap-2">
                   <Clock size={13} className="text-slate-400 shrink-0" />
-                  <span className="text-slate-500 font-mono text-[11px]">{member.dutyTime}</span>
+                  <span className="text-slate-500 font-mono text-xs">{member.dutyTime}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-mono">
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-mono">
               <span className="flex items-center gap-1">
                 <Phone size={10} className="text-slate-400" />
                 {member.contact}

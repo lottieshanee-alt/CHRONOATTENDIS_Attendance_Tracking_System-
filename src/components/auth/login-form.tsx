@@ -58,7 +58,7 @@ export function LoginForm() {
         <Link
           href="/"
           aria-label="Return to ChronoAttendis Home"
-          className="flex items-center gap-2 mb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E294B] rounded-md"
+          className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-2 mb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E294B] rounded-md"
         >
           <BrandMark size="md" />
         </Link>
@@ -87,7 +87,7 @@ export function LoginForm() {
                 }`}
             >
               <div className="font-bold">Admin Officer</div>
-              <div className="text-[10px] opacity-80">admin / admin123</div>
+              <div className="text-xs opacity-80">admin / admin123</div>
             </button>
 
             <button
@@ -99,7 +99,7 @@ export function LoginForm() {
                 }`}
             >
               <div className="font-bold">Faculty Member</div>
-              <div className="text-[10px] opacity-80">teacher / teacher123</div>
+              <div className="text-xs opacity-80">teacher / teacher123</div>
             </button>
           </div>
         </div>
@@ -115,7 +115,7 @@ export function LoginForm() {
           <div className="flex-1">
             <span className="font-semibold">{state.error}</span>
             {isLocked && (
-              <p className="mt-1 font-mono text-[11px] text-red-700">
+              <p className="mt-1 font-mono text-xs text-red-700">
                 Cooldown remaining: {lockoutSeconds} seconds
               </p>
             )}
@@ -147,7 +147,7 @@ export function LoginForm() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="e.g. admin or teacher"
-              className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-300 rounded-[6px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0e294b] disabled:opacity-50"
+              className="w-full min-h-[44px] pl-9 pr-3 py-2 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-[6px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0e294b] disabled:opacity-50"
             />
           </div>
         </div>
@@ -163,7 +163,7 @@ export function LoginForm() {
             <button
               type="button"
               onClick={() => setShowForgotModal(true)}
-              className="text-[11px] text-[#0e294b] hover:underline"
+              className="min-h-[44px] px-2 -mr-2 inline-flex items-center text-xs text-[#0e294b] hover:underline rounded"
             >
               Forgot password?
             </button>
@@ -183,16 +183,16 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-9 pr-10 py-2 text-xs bg-slate-50 border border-slate-300 rounded-[6px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0e294b] disabled:opacity-50"
+              className="w-full min-h-[44px] pl-9 pr-12 py-2 text-base sm:text-sm bg-slate-50 border border-slate-300 rounded-[6px] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0e294b] disabled:opacity-50"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
               aria-pressed={showPassword}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 focus:outline-none rounded-r-[6px]"
             >
-              {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
           </div>
         </div>
@@ -220,10 +220,10 @@ export function LoginForm() {
         <GraduationCap size={16} className="text-[#0E294B] shrink-0 mt-0.5" />
         <div>
           <span className="font-semibold text-slate-700">Cadet &amp; Student Portal:</span>{' '}
-          <span className="text-[11px] inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-medium">
+          <span className="text-xs inline-block px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-medium">
             Coming Soon
           </span>
-          <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+          <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
             Cadet self-service portal is currently in development for the subsequent academic phase. Attendance must be logged via official gate terminals.
           </p>
         </div>

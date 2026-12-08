@@ -26,7 +26,7 @@ export function ClassDistributionChart() {
               <h2 className="text-sm font-bold uppercase tracking-wider text-[#0A1C33]">
                 Attendance by Class & Academic Section
               </h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E3ECF7] text-[#0E294B] border border-[#CBD5E1]">
+              <span className="px-2 py-0.5 rounded text-xs font-semibold bg-[#E3ECF7] text-[#0E294B] border border-[#CBD5E1]">
                 Headcount Roster
               </span>
             </div>
@@ -70,7 +70,7 @@ export function ClassDistributionChart() {
                     <span className="font-bold text-[#0A1C33] group-hover:text-[#0E294B]">
                       {stat.section}
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-xs text-slate-500">
                       ({stat.department})
                     </span>
                   </div>
@@ -81,7 +81,7 @@ export function ClassDistributionChart() {
                     </span>
                     <span
                       className={cn(
-                        'px-1.5 py-0.5 rounded text-[11px] font-bold',
+                        'px-1.5 py-0.5 rounded text-xs font-bold',
                         isHighTurnout
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                           : 'bg-amber-50 text-amber-800 border border-amber-200'
@@ -145,7 +145,7 @@ export function ClassDistributionChart() {
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-500 font-mono">
+          <div className="text-xs text-slate-500 font-mono">
             Average College Turnout: <strong>95.3%</strong>
           </div>
         </div>

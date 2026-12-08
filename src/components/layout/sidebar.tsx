@@ -179,7 +179,7 @@ export function Sidebar({
                 type="button"
                 onClick={onToggleCollapse}
                 aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                className="hidden lg:flex p-1.5 rounded text-slate-300 hover:text-white hover:bg-[#143765] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99313]"
+                className="hidden lg:flex min-w-[44px] min-h-[44px] items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#143765] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99313]"
               >
                 {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
               </button>
@@ -189,7 +189,7 @@ export function Sidebar({
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Close sidebar navigation"
-                className="flex lg:hidden p-1.5 rounded text-slate-300 hover:text-white hover:bg-[#143765] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99313]"
+                className="flex lg:hidden min-w-[44px] min-h-[44px] items-center justify-center rounded text-slate-300 hover:text-white hover:bg-[#143765] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99313]"
               >
                 <X size={20} />
               </button>
@@ -199,7 +199,7 @@ export function Sidebar({
               <div className="flex-1 py-4 px-3 space-y-1.5 overflow-y-auto">
                 <div className="px-3 pb-2">
                   {!collapsed || mobileOpen ? (
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                       Institutional Navigation
                     </span>
                   ) : (
@@ -224,7 +224,7 @@ export function Sidebar({
                           : 'text-slate-300 hover:text-white hover:bg-[#0E294B]'
                       )}
                       title={collapsed && !mobileOpen ? item.label : undefined}
-                      aria-label={item.label}
+                      aria-label={collapsed && !mobileOpen ? item.label : undefined}
                     >
                       <Icon
                         size={20}
@@ -240,7 +240,7 @@ export function Sidebar({
                           {item.badge && (
                             <span
                               className={cn(
-                                'ml-2 px-2 py-0.5 text-[10px] font-semibold rounded',
+                                'ml-2 px-2 py-0.5 text-xs font-semibold rounded',
                                 isActive
                                   ? 'bg-[#0E294B] text-[#DEB033]'
                                   : 'bg-[#143765] text-slate-300'
@@ -275,7 +275,7 @@ export function Sidebar({
                         : 'p-3'
                     )}
                     title="Open Barcode Scanner Station (or press F9 anywhere)"
-                    aria-label="Open Barcode Scanner Station"
+                    aria-label={collapsed && !mobileOpen ? 'Open Barcode Scanner Station' : undefined}
                   >
                           < div className = "flex items-center gap-2" >
                           <div className="relative shrink-0">
@@ -296,11 +296,11 @@ export function Sidebar({
                               <span className="text-xs font-semibold text-white truncate">
                                 Scanner Listener
                               </span>
-                              <span className="text-[10px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
+                              <span className="text-xs px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
                                 ACTIVE
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-400 truncate">
+                            <p className="text-xs text-slate-400 truncate">
                               {lastScanTime
                                 ? `Last scan: ${formatTimePHT(lastScanTime)}`
                                 : 'Listening for input (No scan yet)'}
@@ -310,9 +310,9 @@ export function Sidebar({
                       </div>
 
               {(!collapsed || mobileOpen) && (
-                      <div className="mt-2 pt-2 border-t border-[#163A63] flex items-center justify-between text-[11px] text-[#DEB033]">
+                      <div className="mt-2 pt-2 border-t border-[#163A63] flex items-center justify-between text-xs text-[#DEB033]">
                         <span>Test Scanner (Burst Test)</span>
-                        <span className="font-mono text-[10px] bg-[#143765] px-1.5 py-0.5 rounded text-slate-200">
+                        <span className="font-mono text-xs bg-[#143765] px-1.5 py-0.5 rounded text-slate-200">
                           F9
                         </span>
                       </div>
@@ -324,7 +324,7 @@ export function Sidebar({
                       {/* Institutional Officer / Faculty Profile */}
                       <div className="p-3 border-t border-[#143765] bg-[#08172b]">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-md bg-[#143765] border border-[#C99313] flex items-center justify-center font-bold text-sm text-[#C99313] shrink-0">
+                          <div className="w-10 h-10 rounded-md bg-[#143765] border border-[#C99313] flex items-center justify-center font-bold text-sm text-[#DEB033] shrink-0">
                             {userProfile?.initials ?? 'RS'}
                           </div>
 
@@ -343,7 +343,7 @@ export function Sidebar({
                                     <span className="text-slate-600">•</span>
                                     <span
                                       className={cn(
-                                        'px-1.5 py-0.2 rounded text-[10px] font-mono uppercase tracking-wider border shrink-0',
+                                        'px-1.5 py-0.2 rounded text-xs font-mono uppercase tracking-wider border shrink-0',
                                         userProfile?.role === 'admin'
                                           ? 'bg-amber-950/70 text-[#DEB033] border-amber-800/80 font-bold'
                                           : 'bg-sky-950/70 text-sky-300 border-sky-800/80'
