@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, LifeBuoy } from 'lucide-react';
 import { Container } from '@/components/ui/container';
 import { cn } from '@/lib/utils';
 
@@ -44,16 +44,39 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-10 md:py-20 bg-white border-b border-slate-200"
+      className="py-8 md:py-24 bg-[#f8fafc] border-b border-slate-200"
       aria-labelledby="faq-heading"
     >
       <Container>
-        <div className="max-w-3xl">
-          <h2 id="faq-heading" className="text-fluid-h2 text-[#0a1c33] mb-6">
-            Common questions.
-          </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+          {/* Left Column: Intro + Support Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <h2 id="faq-heading" className="text-fluid-h2 text-[#0a1c33] focus:outline-none">
+                Common questions.
+              </h2>
+              <p className="mt-3 text-[17px] text-slate-600 max-w-[40ch]">
+                Scanner hardware, cutoff times, and class rosters.
+              </p>
+            </div>
 
-          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            <div className="p-5 bg-white border border-slate-200 rounded-[12px] shadow-raised space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-11 h-11 rounded-[12px] bg-[#fbf3d5] border border-[#deb033]/50 flex items-center justify-center shrink-0">
+                  <LifeBuoy className="w-5 h-5 text-[#7d5705]" aria-hidden="true" />
+                </div>
+                <h3 className="text-base font-bold text-[#0a1c33]">
+                  Still need help?
+                </h3>
+              </div>
+              <p className="text-[15px] text-slate-600">
+                Contact the campus registrar or MIS office for station accounts.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Full-width Accordion */}
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-[12px] px-5 sm:px-6 divide-y divide-slate-200">
             {FAQS.map((faq, index) => {
               const isOpen = openIndex === index;
               const headingId = `faq-h-${index}`;
@@ -75,23 +98,28 @@ export function FaqSection() {
                     <ChevronDown
                       size={20}
                       className={cn(
-                        'text-slate-500 transition-transform duration-200 shrink-0',
+                        'text-slate-600 transition-transform duration-240 ease-institutional shrink-0',
                         isOpen && 'rotate-180 text-[#0e294b]'
                       )}
                       aria-hidden="true"
                     />
                   </button>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={headingId}
-                      className="pb-4 pt-1 text-base text-slate-600 max-w-[60ch]"
-                    >
-                      {faq.answer}
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headingId}
+                    className={cn(
+                      'grid transition-[grid-template-rows] duration-240 ease-institutional faq-accordion-panel',
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-4 pt-1 text-[15px] sm:text-base text-slate-600 max-w-[60ch]">
+                        {faq.answer}
+                      </p>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}

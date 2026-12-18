@@ -15,7 +15,7 @@ export function Container({
   return (
     <Component
       className={cn(
-        'mx-auto w-[min(100%-2*var(--gutter,clamp(16px,3.5vw,56px)),96rem)]',
+        'mx-auto w-[min(100%-2*var(--gutter,clamp(16px,3.5vw,56px)),80rem)]',
         className
       )}
       {...props}

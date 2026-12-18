@@ -5,21 +5,21 @@ import { LANDING_IMAGES, ImageSlot } from './images';
 
 interface PhotoFrameProps {
   slot: ImageSlot;
+  scene?: React.ReactNode;
   className?: string;
   aspectClassName?: string;
   sizes?: string;
   priority?: boolean;
-  showLabel?: boolean;
   children?: React.ReactNode;
 }
 
 export function PhotoFrame({
   slot,
+  scene,
   className,
-  aspectClassName = 'aspect-[4/5] md:aspect-[5/4]',
+  aspectClassName = 'aspect-[4/3]',
   sizes = '(max-width: 768px) 100vw, 50vw',
   priority = false,
-  showLabel = false,
   children,
 }: PhotoFrameProps) {
   const config = LANDING_IMAGES[slot];
@@ -27,24 +27,28 @@ export function PhotoFrame({
   return (
     <div
       className={cn(
-        'relative rounded-[20px] border border-slate-200 overflow-hidden bg-[#e3ecf7]',
+        'relative rounded-[20px] border border-slate-200 overflow-hidden bg-[#f1f6fc]',
         aspectClassName,
         className
       )}
     >
-      <Image
-        src={config.src}
-        alt={config.alt}
-        fill
-        priority={priority || config.priority}
-        sizes={sizes}
-        className="object-cover"
-        style={{ objectPosition: config.objectPosition ?? 'center' }}
-      />
-
-      {showLabel && (
-        <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-[8px] bg-[#061220]/75 text-white text-xs font-medium">
-          {config.label}
+      {config.src ? (
+        <Image
+          src={config.src}
+          alt={config.alt}
+          fill
+          priority={priority || config.priority}
+          sizes={sizes}
+          className="object-cover"
+          style={{ objectPosition: config.objectPosition ?? 'center' }}
+        />
+      ) : (
+        <div
+          className="w-full h-full"
+          role="img"
+          aria-label={config.alt}
+        >
+          {scene}
         </div>
       )}
 
